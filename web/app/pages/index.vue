@@ -1,5 +1,12 @@
 <script setup lang="ts">
 import { site } from '~~/content/site'
+import { NEWS_LATEST_QUERY } from '~/queries/news'
+import type { NEWS_LATEST_QUERY_RESULT } from '~/types/sanity.types'
+
+const { data: latestNews } = await useSanityQuery<NEWS_LATEST_QUERY_RESULT>(NEWS_LATEST_QUERY, undefined, {
+  key: 'news-latest',
+})
+const news = computed(() => latestNews.value ?? [])
 
 const ogImage = `${site.url}/og-image.png`
 
@@ -24,11 +31,11 @@ useHead({ link: [{ rel: 'canonical', href: `${site.url}/` }] })
 <template>
   <main id="main">
     <SiteHeroSection />
-    <!-- News: hidden until there are real articles; "Alle News" link hidden until /news ships -->
-    <SiteNewsSection :posts="site.news" />
+    <!-- News: renders only when at least one post is published in Sanity -->
+    <SiteNewsSection :posts="news" />
     <!-- "Ganze Tabelle" hidden until /tabelle exists (no fullTableHref) -->
     <SiteStandingsPanel
-      :class="{ 'pt-16 md:pt-28': !site.news.length }"
+      :class="{ 'pt-16 md:pt-28': !news.length }"
       :title="site.standings.title"
       :season="site.standings.season"
       :rows="site.standings.rows"

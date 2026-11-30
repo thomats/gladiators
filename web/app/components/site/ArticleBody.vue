@@ -21,8 +21,15 @@
 @media (min-width: 768px) {
   .article-body :deep(h2) { font-size: 36px; }
 }
+.article-body :deep(ul),
+.article-body :deep(ol) { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 8px; }
+.article-body :deep(ul) { list-style: disc; }
+.article-body :deep(ol) { list-style: decimal; }
+.article-body :deep(li::marker) { color: var(--color-purple); }
 .article-body :deep(figure) { margin: 16px 0; }
-.article-body :deep(figcaption) { font-size: 14px; color: var(--color-grey); padding-top: 12px; line-height: 1.5; }
+.article-body :deep(figcaption) { font-size: 14px; color: var(--color-grey); line-height: 1.5; }
 .article-body :deep(blockquote) { margin: 16px 0; display: flex; flex-direction: column; gap: 14px; }
 .article-body :deep(a) { text-underline-offset: 3px; }
+/* SanityContent renders blocks without a wrapper; keep the flex gap working if it adds one */
+.article-body > :deep(div:only-child) { display: contents; }
 </style>

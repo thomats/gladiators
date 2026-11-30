@@ -12,6 +12,7 @@
   "dependencies": {
     "@nuxt/fonts": "^1.2.2",
     "@nuxtjs/sanity": "^2.5.0",
+    "@sanity/image-url": "^2.2.0",
     "@tailwindcss/vite": "^4.3.5",
     "groq": "^5.31.2",
     "nuxt": "^4.7.0",

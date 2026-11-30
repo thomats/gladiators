@@ -1,14 +1,32 @@
 <script setup lang="ts">
-import { newsCategoryLabels, type NewsTeaser } from '~~/content/site'
+import { newsCategoryLabels, ui } from '~~/content/site'
+import type { NewsTeaserData } from '~/types/news'
 
-const props = defineProps<{
-  post: NewsTeaser
-  /** featured: large with PhotoAccent · small: stacked card · row: thumbnail list (mobile) */
-  variant: 'featured' | 'small' | 'row'
-}>()
+const props = withDefaults(
+  defineProps<{
+    post: NewsTeaserData
+    /**
+     * featured: landing page, photo with PhotoAccent above the text
+     * lead:     /news, photo with PhotoAccent beside the text, "Weiterlesen"
+     * card:     thumbnail row on phones, stacked card from md up
+     */
+    variant: 'featured' | 'lead' | 'card'
+    headingLevel?: 'h2' | 'h3'
+    /** card only: 26px instead of 24px headline on desktop (/news grid) */
+    large?: boolean
+    /** Photo is above the fold (top of /news): load it immediately */
+    priority?: boolean
+  }>(),
+  { headingLevel: 'h3', large: false, priority: false },
+)
 
-const meta = computed(
-  () => `${formatDate(props.post.publishedAt)} · ${newsCategoryLabels[props.post.category]}`,
+const meta = computed(() =>
+  [
+    props.post.publishedAt && formatDate(props.post.publishedAt),
+    props.post.category && newsCategoryLabels[props.post.category],
+  ]
+    .filter(Boolean)
+    .join(' · '),
 )
 </script>
 
@@ -18,44 +36,55 @@ const meta = computed(
     class="group flex !text-black no-underline"
     :class="{
       'flex-col gap-3.5 md:gap-5': variant === 'featured',
-      'flex-col gap-4': variant === 'small',
-      'items-center gap-4 border-t border-silver pt-5': variant === 'row',
+      'flex-col gap-3.5 md:flex-row md:flex-wrap md:items-center md:gap-14': variant === 'lead',
+      'items-center gap-4 border-t border-silver pt-5 md:flex-col md:items-stretch md:gap-3.5 md:border-0 md:pt-0':
+        variant === 'card',
     }"
   >
-    <UiPhotoAccent v-if="variant === 'featured'" side="left">
-      <img
-        :src="post.coverImage.src"
-        :alt="post.coverImage.alt"
-        :width="post.coverImage.width"
-        :height="post.coverImage.height"
-        loading="lazy"
-        class="aspect-video w-full rounded-sm object-cover"
-      >
+    <UiPhotoAccent v-if="variant !== 'card'" side="left" :class="{ 'md:flex-[1.4_1_520px]': variant === 'lead' }">
+      <UiSanityPicture
+        :image="post.coverImage"
+        :aspect="16 / 9"
+        :sizes="variant === 'lead' ? '(min-width: 1200px) 640px, (min-width: 768px) 55vw, 100vw' : '(min-width: 1200px) 740px, (min-width: 768px) 60vw, 100vw'"
+        :loading="priority ? 'eager' : 'lazy'"
+        :fetchpriority="priority ? 'high' : undefined"
+        class="aspect-video w-full rounded-sm"
+      />
     </UiPhotoAccent>
-    <img
+    <UiSanityPicture
       v-else
-      :src="post.coverImage.src"
-      :alt="post.coverImage.alt"
-      :width="post.coverImage.width"
-      :height="post.coverImage.height"
-      loading="lazy"
-      class="rounded-sm object-cover"
-      :class="variant === 'row' ? 'h-[76px] w-28 shrink-0' : 'aspect-video w-full'"
-    >
+      :image="post.coverImage"
+      :aspect="16 / 9"
+      sizes="(min-width: 1200px) 380px, (min-width: 768px) 45vw, 112px"
+      class="h-[76px] w-28 shrink-0 rounded-sm md:aspect-video md:h-auto md:w-full"
+    />
 
-    <div class="flex flex-col" :class="variant === 'row' ? 'gap-1.5' : 'gap-3'">
-      <span class="label !text-[11px] text-grey md:!text-[12px]">{{ meta }}</span>
-      <h3
+    <div
+      class="flex flex-col"
+      :class="{
+        'gap-3': variant === 'featured',
+        'gap-3.5 md:flex-[1_1_360px] md:gap-[18px]': variant === 'lead',
+        'gap-1.5 md:gap-3.5': variant === 'card',
+      }"
+    >
+      <span v-if="meta" class="label !text-[11px] text-grey md:!text-[12px]">{{ meta }}</span>
+      <component
+        :is="headingLevel"
         class="display transition-colors group-hover:text-purple"
         :class="{
           'text-[28px] md:text-[40px]': variant === 'featured',
-          'text-[19px] md:text-[24px]': variant === 'small',
-          'text-[19px]': variant === 'row',
+          'text-[30px] md:text-[48px]': variant === 'lead',
+          'text-[19px]': variant === 'card',
+          'md:text-[26px]': variant === 'card' && large,
+          'md:text-[24px]': variant === 'card' && !large,
         }"
       >
         {{ post.title }}
-      </h3>
-      <p v-if="variant === 'featured'" class="m-0 text-[16px] text-grey md:text-[18px]">{{ post.lead }}</p>
+      </component>
+      <p v-if="variant !== 'card' && post.lead" class="m-0 text-[16px] text-grey md:text-[18px]">{{ post.lead }}</p>
+      <span v-if="variant === 'lead'" class="label hidden items-center gap-2.5 !text-[14px] text-purple md:inline-flex">
+        {{ ui.news.readMore }} <UiArrowIcon />
+      </span>
     </div>
   </a>
 </template>

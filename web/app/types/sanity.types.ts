@@ -256,8 +256,31 @@ export type AllSanitySchemaTypes =
   | Geopoint;
 
 // Source: ../web/app/queries/news.ts
+// Variable: NEWS_COUNT_QUERY
+// Query: count(*[_type == "newsPost" && defined(slug.current)])
+export type NEWS_COUNT_QUERY_RESULT = number;
+
+// Source: ../web/app/queries/news.ts
+// Variable: NEWS_LATEST_QUERY
+// Query: *[_type == "newsPost" && defined(slug.current)] | order(publishedAt desc)[0...3] {  _id,  title,  "slug": slug.current,  publishedAt,  category,  lead,  coverImage { asset, hotspot, crop, alt }}
+export type NEWS_LATEST_QUERY_RESULT = Array<{
+  _id: string;
+  title: string | null;
+  slug: string;
+  publishedAt: string | null;
+  category: "flag" | "nla" | "u16" | "u19" | "verein" | null;
+  lead: string | null;
+  coverImage: {
+    asset: SanityImageAssetReference | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    alt: string | null;
+  } | null;
+}>;
+
+// Source: ../web/app/queries/news.ts
 // Variable: NEWS_LIST_QUERY
-// Query: *[_type == "newsPost" && defined(slug.current)] | order(publishedAt desc) {    _id,    title,    "slug": slug.current,    publishedAt,    category,    lead  }
+// Query: *[_type == "newsPost" && defined(slug.current)] | order(publishedAt desc) {  _id,  title,  "slug": slug.current,  publishedAt,  category,  lead,  coverImage { asset, hotspot, crop, alt }}
 export type NEWS_LIST_QUERY_RESULT = Array<{
   _id: string;
   title: string | null;
@@ -265,25 +288,30 @@ export type NEWS_LIST_QUERY_RESULT = Array<{
   publishedAt: string | null;
   category: "flag" | "nla" | "u16" | "u19" | "verein" | null;
   lead: string | null;
+  coverImage: {
+    asset: SanityImageAssetReference | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    alt: string | null;
+  } | null;
 }>;
 
 // Source: ../web/app/queries/news.ts
 // Variable: NEWS_POST_QUERY
-// Query: *[_type == "newsPost" && slug.current == $slug][0] {    _id,    title,    publishedAt,    category,    lead,    coverImage,    body  }
+// Query: *[_type == "newsPost" && defined(slug.current) && slug.current == $slug][0] {    _id,    title,    "slug": slug.current,    publishedAt,    category,    lead,    coverImage { asset, hotspot, crop, alt, credit },    body,    "more": *[_type == "newsPost" && defined(slug.current) && slug.current != ^.slug.current] | order(publishedAt desc)[0...3] {  _id,  title,  "slug": slug.current,  publishedAt,  category,  lead,  coverImage { asset, hotspot, crop, alt }}  }
 export type NEWS_POST_QUERY_RESULT = {
   _id: string;
   title: string | null;
+  slug: string;
   publishedAt: string | null;
   category: "flag" | "nla" | "u16" | "u19" | "verein" | null;
   lead: string | null;
   coverImage: {
-    asset?: SanityImageAssetReference;
-    media?: unknown;
-    hotspot?: SanityImageHotspot;
-    crop?: SanityImageCrop;
-    alt?: string;
-    credit?: string;
-    _type: "image";
+    asset: SanityImageAssetReference | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    alt: string | null;
+    credit: string | null;
   } | null;
   body: Array<
     | {
@@ -322,13 +350,35 @@ export type NEWS_POST_QUERY_RESULT = {
         _key: string;
       }
   > | null;
+  more: Array<{
+    _id: string;
+    title: string | null;
+    slug: string;
+    publishedAt: string | null;
+    category: "flag" | "nla" | "u16" | "u19" | "verein" | null;
+    lead: string | null;
+    coverImage: {
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+      alt: string | null;
+    } | null;
+  }>;
 } | null;
+
+// Source: ../web/app/queries/news.ts
+// Variable: NEWS_SLUGS_QUERY
+// Query: *[_type == "newsPost" && defined(slug.current)].slug.current
+export type NEWS_SLUGS_QUERY_RESULT = Array<string>;
 
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_type == "newsPost" && defined(slug.current)] | order(publishedAt desc) {\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    category,\n    lead\n  }\n': NEWS_LIST_QUERY_RESULT;
-    '\n  *[_type == "newsPost" && slug.current == $slug][0] {\n    _id,\n    title,\n    publishedAt,\n    category,\n    lead,\n    coverImage,\n    body\n  }\n': NEWS_POST_QUERY_RESULT;
+    'count(*[_type == "newsPost" && defined(slug.current)])': NEWS_COUNT_QUERY_RESULT;
+    '*[_type == "newsPost" && defined(slug.current)] | order(publishedAt desc)[0...3] {\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  category,\n  lead,\n  coverImage { asset, hotspot, crop, alt }\n}': NEWS_LATEST_QUERY_RESULT;
+    '*[_type == "newsPost" && defined(slug.current)] | order(publishedAt desc) {\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  category,\n  lead,\n  coverImage { asset, hotspot, crop, alt }\n}': NEWS_LIST_QUERY_RESULT;
+    '\n  *[_type == "newsPost" && defined(slug.current) && slug.current == $slug][0] {\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    category,\n    lead,\n    coverImage { asset, hotspot, crop, alt, credit },\n    body,\n    "more": *[_type == "newsPost" && defined(slug.current) && slug.current != ^.slug.current] | order(publishedAt desc)[0...3] {\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  category,\n  lead,\n  coverImage { asset, hotspot, crop, alt }\n}\n  }\n': NEWS_POST_QUERY_RESULT;
+    '*[_type == "newsPost" && defined(slug.current)].slug.current': NEWS_SLUGS_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

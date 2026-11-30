@@ -45,3 +45,16 @@ npx sanity deploy    # publish the Studio to https://gladiators.sanity.studio
 | `NUXT_PUBLIC_SANITY_DATASET` | `production` |
 
 No tokens are needed: the dataset is public and the site only reads published content. Never commit `.env` files.
+
+## News
+
+News comes from published `newsPost` documents in Sanity and is fetched **at build time**:
+
+- No published posts: the News section, the News nav item and `/news` are left out of the build.
+- At least one post: all of them appear, and `/news` plus every article (`/news/<slug>`) are prerendered.
+
+A newly published post only appears after the next build (`npm run generate`). Drafts are never shown.
+If Sanity can't be reached, the build fails instead of quietly publishing a site without news.
+
+Testing without touching the real dataset: set `NUXT_PUBLIC_SANITY_QUERY_ENDPOINT` to a local server that
+answers `POST {query, params}` with `{result}`; all build-time queries then go there instead of Sanity.

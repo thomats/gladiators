@@ -19,16 +19,6 @@ export interface SiteImage {
   credit?: string
 }
 
-export interface NewsTeaser {
-  title: string
-  slug: string
-  /** ISO date, e.g. '2027-03-14' */
-  publishedAt: string
-  category: 'nla' | 'u19' | 'u16' | 'flag' | 'verein'
-  lead: string
-  coverImage: SiteImage
-}
-
 export interface StandingsRow {
   team: string
   played: number
@@ -81,8 +71,8 @@ export const site = {
     image: null as SiteImage | null,
   },
 
-  // TODO: real articles only. The News section and nav item stay hidden while this is empty.
-  news: [] as NewsTeaser[],
+  // News comes from Sanity (newsPost). Section, nav item and /news appear automatically
+  // at build time once at least one post is published.
 
   standings: {
     title: 'Tabelle NLA',
@@ -126,7 +116,8 @@ export const site = {
   },
 }
 
-export const newsCategoryLabels: Record<NewsTeaser['category'], string> = {
+/** Labels for the newsPost `category` values (same order as the filter chips). */
+export const newsCategoryLabels: Record<'nla' | 'u19' | 'u16' | 'flag' | 'verein', string> = {
   nla: 'NLA',
   u19: 'U19',
   u16: 'U16',
@@ -148,7 +139,28 @@ export const ui = {
     tickets: 'Tickets',
   },
   hero: { tickets: 'Tickets', standings: 'Zur Tabelle' },
-  news: { overline: 'Aktuell', title: 'News', all: 'Alle News', allShort: 'Alle' },
+  news: {
+    overline: 'Aktuell',
+    title: 'News',
+    all: 'Alle News',
+    allShort: 'Alle',
+    readMore: 'Weiterlesen',
+    loadMore: 'Weitere News laden',
+    filterLabel: 'Nach Team filtern',
+    filterAll: 'Alle',
+    latest: 'Neuster Artikel',
+    moreArticles: 'Weitere Artikel',
+    more: 'Weitere News',
+    empty: 'In dieser Kategorie gibt es noch keine News.',
+    metaTitle: 'News',
+    metaDescription: 'Neuigkeiten der AFC Gladiators beider Basel: Spielberichte, Vorschauen und News aus dem Verein.',
+  },
+  notFound: {
+    title: 'Seite nicht gefunden',
+    text: 'Diese Seite gibt es nicht (mehr). Vielleicht findest du auf der Startseite, was du suchst.',
+    home: 'Zur Startseite',
+    errorTitle: 'Etwas ist schiefgelaufen',
+  },
   standings: {
     caption: 'Tabelle Nationalliga A',
     team: 'Team',

@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { site, ui } from '~~/content/site'
 
-// Only link to sections that actually render (no broken anchors).
+const newsCount = await useNewsCount()
+
+// Only link to sections/pages that actually exist (no broken links).
 const links = computed(() =>
   [
-    site.news.length > 0 && { href: '/#news', label: ui.nav.news },
+    newsCount.value > 0 && { href: '/news', label: ui.nav.news },
     { href: '/#tabelle', label: ui.nav.standings },
     site.partners.length > 0 && { href: '/#partner', label: ui.nav.partners },
     { href: '/#kontakt', label: ui.nav.contact },
