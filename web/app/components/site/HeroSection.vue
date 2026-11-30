@@ -57,7 +57,11 @@ if (hero.image) {
         </h1>
         <p class="m-0 max-w-[620px] text-silver md:text-[21px]">{{ hero.text }}</p>
         <div class="mt-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
-          <UiButton href="/#tickets" variant="inverse">{{ ui.hero.tickets }}</UiButton>
+          <UiButton
+            :href="site.tickets.ticketShopUrl ?? '/#tickets'"
+            :external="Boolean(site.tickets.ticketShopUrl)"
+            variant="inverse"
+          >{{ ui.hero.tickets }}</UiButton>
           <UiButton href="/#tabelle" variant="outline">{{ ui.hero.standings }}</UiButton>
         </div>
       </div>

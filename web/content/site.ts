@@ -25,6 +25,8 @@ export interface SiteImage {
 
 export interface StandingsRow {
   team: string
+  /** Team logo in /public (shown at 26px in the table). Rows without one keep an empty slot. */
+  logo?: string
   played: number
   won: number
   lost: number
@@ -53,12 +55,29 @@ export interface SocialLink {
   url: string
 }
 
+/**
+ * Cropped to 3:2 from the original, in public/images/stadium/. AVIF only up to 1200 px:
+ * the 1280 px AVIF from `sips` doesn't decode in Chrome (check every AVIF when replacing).
+ * TODO(board): confirm usage rights and the photographer's name for this photo.
+ * Used on the landing page (Heimspiele) and on /kontakt (Stadion Rankhof).
+ */
+const rankhofImage: SiteImage = {
+  src: '/images/stadium/rankhof-1280.jpg',
+  srcset: '/images/stadium/rankhof-800.jpg 800w, /images/stadium/rankhof-1280.jpg 1280w',
+  srcsetAvif: '/images/stadium/rankhof-800.avif 800w, /images/stadium/rankhof-1200.avif 1200w',
+  alt: 'Haupttribüne des Stadions Rankhof mit dem roten Schriftzug «Rankhof», voll besetzt mit Zuschauern',
+  width: 1280,
+  height: 853,
+}
+
 export const site = {
   name: 'AFC Gladiators beider Basel',
   // TODO(board): confirm final domain (baselgladiators.ch vs. gladiators.ch)
   url: 'https://baselgladiators.ch',
   contactEmail: 'hello@baselgladiators.ch',
   homeVenue: 'Stadion Rankhof, Basel',
+  /** Club postal address, one entry per line (footer, /kontakt, Impressum, Datenschutz). */
+  postalAddress: ['AFC Gladiators beider Basel', 'c/o Thomas Lipp', 'Schlettstadterstrasse 9', '4055 Basel'],
 
   meta: {
     title: 'AFC Gladiators beider Basel – American Football in der NLA',
@@ -93,15 +112,17 @@ export const site = {
     title: 'Tabelle NLA',
     season: 'Saison 2027',
     // Client-supplied NLA 2027 teams, pre-season (all 0). TODO(board): confirm spelling "Langenthal Invaders".
+    // Opponent logos supplied by the club (web/public/logo/teams/, trimmed, max 104px).
+    // TODO(board): confirm permission to show them.
     rows: [
-      { team: 'Bern Grizzlies', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0 },
-      { team: 'Calanda Broncos', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0 },
-      { team: 'Winterthur Warriors', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0 },
-      { team: 'Basel Gladiators', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0, isUs: true },
-      { team: 'Geneva Seahawks', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0 },
-      { team: 'St. Gallen Bears', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0 },
-      { team: 'Thun Tigers', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0 },
-      { team: 'Langenthal Invaders', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0 },
+      { team: 'Bern Grizzlies', logo: '/logo/teams/bern-grizzlies.png', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0 },
+      { team: 'Calanda Broncos', logo: '/logo/teams/calanda-broncos.png', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0 },
+      { team: 'Winterthur Warriors', logo: '/logo/teams/winterthur-warriors.png', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0 },
+      { team: 'Basel Gladiators', logo: '/logo/gladiators-shield.svg', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0, isUs: true },
+      { team: 'Geneva Seahawks', logo: '/logo/teams/geneva-seahawks.png', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0 },
+      { team: 'St. Gallen Bears', logo: '/logo/teams/st-gallen-bears.png', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0 },
+      { team: 'Thun Tigers', logo: '/logo/teams/thun-tigers.png', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0 },
+      { team: 'Langenthal Invaders', logo: '/logo/teams/langenthal-invaders.png', played: 0, won: 0, lost: 0, pointsFor: 0, pointsAgainst: 0 },
     ] as StandingsRow[],
   },
 
@@ -110,24 +131,85 @@ export const site = {
     title: 'Sichere dir jetzt deine Tickets',
     // TODO(board): next home game. While `null`, the off-season text below is shown instead.
     nextHomeGame: null as HomeGame | null,
-    // TODO(board): ticket shop URL. The "Zum Ticketshop" button is hidden while `null`.
-    ticketShopUrl: null as string | null,
+    // Used by every ticket link (header, hero, Heimspiele section); they fall back to /#tickets when null.
+    ticketShopUrl: 'https://eventfrog.ch/de/events/ch/american-football.html?searchTerm=basel+gladiators' as string | null,
     offSeason: {
       title: 'Heimspiele im Rankhof',
       text: 'Der Spielplan 2027 folgt. Sobald die Heimspiele feststehen, findest du hier Datum, Gegner und den Weg zu den Tickets.',
     },
-    // TODO(board): action photo with usage rights (shown with the purple accent once set).
-    image: null as SiteImage | null,
+    image: rankhofImage as SiteImage | null,
   },
 
   // TODO(board): partner logos + permission to show them. Section hidden while empty.
   partners: [] as Partner[],
+
+  // /kontakt (design-handoff.md §5). Optional entries (null) are hidden until they are filled in.
+  contact: {
+    intro:
+      'Fragen zum Verein, zum Probetraining oder zu einer Partnerschaft? Schreib uns – wir leiten deine Nachricht an die richtige Person weiter.',
+    // Every topic is one mailto link to contactEmail with this subject (until the club has dedicated addresses).
+    topics: [
+      {
+        label: 'Mitspielen',
+        title: 'Probetraining',
+        text: 'Du willst Football spielen? Frag ein Probetraining an – für NLA, U19, U16 oder Flag.',
+        subject: 'Probetraining',
+      },
+      {
+        label: 'Partner',
+        title: 'Sponsoring',
+        text: 'Du möchtest die Gladiators als Partner unterstützen? Wir zeigen dir die Möglichkeiten.',
+        subject: 'Partnerschaft',
+      },
+      {
+        label: 'Medien',
+        title: 'Presse & Medien',
+        text: 'Anfragen für Interviews, Akkreditierungen und Bildmaterial.',
+        subject: 'Medienanfrage',
+      },
+      {
+        label: 'Verein',
+        title: 'Allgemeines',
+        text: 'Alles andere rund um den Verein, die Mitgliedschaft und Helfereinsätze.',
+        subject: 'Anfrage',
+      },
+    ],
+    // Moves to Sanity `siteSettings.trainingInfo` in Phase 2, so the season can change without code.
+    training: {
+      season: 'Winter · bis 28.03.2027',
+      // TODO(board): this note still needs the club's OK.
+      note: 'Komm vorbei und schau dir ein Training an – melde dich vorher kurz, damit wir dich erwarten.',
+      days: 'Dienstag & Freitag',
+      time: '20:30–22:00',
+      place: 'Kunstrasen St. Jakob',
+      mapUrl: 'https://www.openstreetmap.org/search?query=Kunstrasen%20St.%20Jakob%20Basel',
+    } as {
+      season: string
+      note: string | null
+      days: string
+      time: string
+      place: string
+      mapUrl: string | null
+    } | null,
+    stadium: {
+      name: 'Stadion Rankhof',
+      // TODO(board): confirm the address (Staatskalender says 405, another source says 351).
+      address: 'Grenzacherstrasse 405, 4058 Basel' as string | null,
+      // TODO(board): public transport (tram/bus line and stop). Row hidden while null.
+      directions: null as string | null,
+      googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Stadion+Rankhof+Basel',
+      image: rankhofImage as SiteImage | null,
+    },
+  },
 
   footer: {
     trialTrainingSubject: 'Probetraining',
     partnerSubject: 'Partnerschaft',
     // TODO(board): Instagram / Facebook URLs. "Folge uns" column hidden while empty.
     socialLinks: [] as SocialLink[],
+    // Hidden until the Impressum/Datenschutz texts are final. Set to true to show the "Rechtliches" column.
+    // Note: CLAUDE.md requires both pages to be reachable from every page once the site is live.
+    showLegalLinks: false,
   },
 }
 
@@ -199,8 +281,32 @@ export const ui = {
     opponent: 'Gegner',
     venue: 'Ort',
     shop: 'Zum Ticketshop',
+    tbd: 'TBD',
   },
   partners: { overline: 'Partner', title: 'Unsere Partner', become: 'Partner werden' },
+  contact: {
+    overline: 'Kontakt',
+    title: 'Schreib uns',
+    topicsLabel: 'Anliegen',
+    writeUs: 'E-Mail schreiben',
+    trainingTitle: 'Training',
+    trialTraining: 'Probetraining anfragen',
+    days: 'Tage',
+    time: 'Zeit',
+    place: 'Ort',
+    openMap: 'Karte öffnen',
+    homeGames: 'Heimspiele',
+    stadiumLabel: 'Stadion',
+    address: 'Adresse',
+    directions: 'Anreise',
+    postal: 'Postadresse Verein',
+    googleMaps: 'Google Maps',
+    newTab: '(öffnet in neuem Tab)',
+    metaTitle: 'Kontakt',
+    metaDescription:
+      'Kontakt zu den AFC Gladiators beider Basel: Probetraining, Training, Partnerschaften, Medienanfragen und Heimspiele im Stadion Rankhof.',
+  },
+
   footer: {
     contact: 'Kontakt',
     play: 'Mitspielen',

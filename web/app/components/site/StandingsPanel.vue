@@ -53,17 +53,18 @@ const td = 'border-b border-lilac px-2 py-3 text-[14px] font-semibold md:px-3.5 
                 <td :class="[td, 'md:w-7', row.isUs ? 'text-purple' : 'text-grey']">{{ i + 1 }}</td>
                 <th :class="[td, 'text-left']" scope="row" :style="{ fontWeight: row.isUs ? 800 : 600 }">
                   <span class="flex items-center gap-2 whitespace-nowrap md:gap-3">
-                    <img
-                      v-if="row.isUs"
-                      src="/logo/gladiators-shield.svg"
-                      alt=""
-                      width="25"
-                      height="26"
-                      loading="lazy"
-                      class="h-[21px] w-5 shrink-0 md:h-[26px] md:w-[25px]"
-                    >
-                    <!-- TODO: other teams' logos once we have them (and permission) -->
-                    <span v-else aria-hidden="true" class="w-5 shrink-0 md:w-[25px]" />
+                    <!-- Fixed 25×26 slot so names line up; logos keep their proportions inside it -->
+                    <span class="flex h-[21px] w-5 shrink-0 items-center justify-center md:h-[26px] md:w-[25px]">
+                      <img
+                        v-if="row.logo"
+                        :src="row.logo"
+                        alt=""
+                        width="25"
+                        height="26"
+                        loading="lazy"
+                        class="max-h-full max-w-full object-contain"
+                      >
+                    </span>
                     {{ row.team }}
                   </span>
                 </th>

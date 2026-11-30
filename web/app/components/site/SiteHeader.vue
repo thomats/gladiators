@@ -3,13 +3,17 @@ import { site, ui } from '~~/content/site'
 
 const newsCount = await useNewsCount()
 
+// Ticket buttons go straight to the ticket shop when there is one, otherwise to the section on the landing page.
+const ticketsHref = site.tickets.ticketShopUrl ?? '/#tickets'
+const ticketsExternal = Boolean(site.tickets.ticketShopUrl)
+
 // Only link to sections/pages that actually exist (no broken links).
 const links = computed(() =>
   [
     newsCount.value > 0 && { href: '/news', label: ui.nav.news },
     { href: '/#tabelle', label: ui.nav.standings },
     site.partners.length > 0 && { href: '/#partner', label: ui.nav.partners },
-    { href: '/#kontakt', label: ui.nav.contact },
+    { href: '/kontakt', label: ui.nav.contact },
   ].filter((l): l is { href: string; label: string } => Boolean(l)),
 )
 
@@ -51,7 +55,9 @@ function onKeydown(e: KeyboardEvent) {
           class="label !text-[14px] !text-black no-underline hover:!text-purple"
         >{{ link.label }}</a>
         <a
-          href="/#tickets"
+          :href="ticketsHref"
+          :target="ticketsExternal ? '_blank' : undefined"
+          :rel="ticketsExternal ? 'noopener' : undefined"
           class="label rounded-sm bg-purple px-6 py-3.5 !text-[14px] !tracking-[0.1em] !text-white no-underline hover:bg-black"
         >{{ ui.nav.tickets }}</a>
       </nav>
@@ -59,7 +65,9 @@ function onKeydown(e: KeyboardEvent) {
       <!-- Mobile -->
       <div class="flex items-center gap-2 lg:hidden">
         <a
-          href="/#tickets"
+          :href="ticketsHref"
+          :target="ticketsExternal ? '_blank' : undefined"
+          :rel="ticketsExternal ? 'noopener' : undefined"
           class="label rounded-sm bg-purple px-4 py-3 !text-white no-underline hover:bg-black"
         >{{ ui.nav.tickets }}</a>
         <button

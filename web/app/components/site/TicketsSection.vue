@@ -17,27 +17,33 @@ const game = t.nextHomeGame
 
         <!-- Mobile: photo sits between heading and details -->
         <UiPhotoAccent v-if="t.image" side="right" class="md:hidden">
-          <img
-            :src="t.image.src"
-            :alt="t.image.alt"
-            :width="t.image.width"
-            :height="t.image.height"
-            loading="lazy"
-            class="aspect-[3/2] w-full rounded-sm object-cover"
-          >
+          <picture>
+            <source v-if="t.image.srcsetAvif" type="image/avif" :srcset="t.image.srcsetAvif" sizes="100vw">
+            <img
+              :src="t.image.src"
+              :srcset="t.image.srcset"
+              sizes="100vw"
+              :alt="t.image.alt"
+              :width="t.image.width"
+              :height="t.image.height"
+              loading="lazy"
+              class="aspect-[3/2] w-full rounded-sm object-cover"
+            >
+          </picture>
         </UiPhotoAccent>
 
         <dl class="m-0 flex flex-col text-[16px] md:text-[18px]">
-          <template v-if="game">
-            <div class="flex justify-between gap-4 border-t border-silver py-3 md:py-3.5">
-              <dt class="label !text-[11px] text-grey md:!text-[12px]">{{ ui.tickets.nextHomeGame }}</dt>
-              <dd class="m-0 text-right font-semibold">{{ formatDate(game.date) }} · {{ game.kickoff }}</dd>
-            </div>
-            <div class="flex justify-between gap-4 border-t border-silver py-3 md:py-3.5">
-              <dt class="label !text-[11px] text-grey md:!text-[12px]">{{ ui.tickets.opponent }}</dt>
-              <dd class="m-0 text-right font-semibold">{{ game.opponent }}</dd>
-            </div>
-          </template>
+          <!-- Always shown; "TBD" (purple) until the next home game is entered in site.ts -->
+          <div class="flex justify-between gap-4 border-t border-silver py-3 md:py-3.5">
+            <dt class="label !text-[11px] text-grey md:!text-[12px]">{{ ui.tickets.nextHomeGame }}</dt>
+            <dd v-if="game" class="m-0 text-right font-semibold">{{ formatDate(game.date) }} · {{ game.kickoff }}</dd>
+            <dd v-else class="m-0 text-right font-semibold text-purple">{{ ui.tickets.tbd }}</dd>
+          </div>
+          <div class="flex justify-between gap-4 border-t border-silver py-3 md:py-3.5">
+            <dt class="label !text-[11px] text-grey md:!text-[12px]">{{ ui.tickets.opponent }}</dt>
+            <dd v-if="game" class="m-0 text-right font-semibold">{{ game.opponent }}</dd>
+            <dd v-else class="m-0 text-right font-semibold text-purple">{{ ui.tickets.tbd }}</dd>
+          </div>
           <div class="flex justify-between gap-4 border-y border-silver py-3 md:py-3.5">
             <dt class="label !text-[11px] text-grey md:!text-[12px]">{{ ui.tickets.venue }}</dt>
             <dd class="m-0 text-right font-semibold">{{ game?.venue ?? site.homeVenue }}</dd>
@@ -50,14 +56,24 @@ const game = t.nextHomeGame
       </div>
 
       <UiPhotoAccent v-if="t.image" side="right" class="hidden md:block md:flex-[1.4_1_480px]">
-        <img
-          :src="t.image.src"
-          :alt="t.image.alt"
-          :width="t.image.width"
-          :height="t.image.height"
-          loading="lazy"
-          class="aspect-[3/2] w-full rounded-sm object-cover"
-        >
+        <picture>
+          <source
+            v-if="t.image.srcsetAvif"
+            type="image/avif"
+            :srcset="t.image.srcsetAvif"
+            sizes="(min-width: 1200px) 640px, 55vw"
+          >
+          <img
+            :src="t.image.src"
+            :srcset="t.image.srcset"
+            sizes="(min-width: 1200px) 640px, 55vw"
+            :alt="t.image.alt"
+            :width="t.image.width"
+            :height="t.image.height"
+            loading="lazy"
+            class="aspect-[3/2] w-full rounded-sm object-cover"
+          >
+        </picture>
       </UiPhotoAccent>
     </UiContainer>
   </section>

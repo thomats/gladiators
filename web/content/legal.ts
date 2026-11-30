@@ -3,8 +3,12 @@
  * legally reviewed text. Entries with `todo` are rendered as visible placeholders.
  */
 
+import { site } from './site'
+
 export interface LegalSection {
   heading?: string
+  /** Rendered as one address block, one entry per line */
+  address?: string[]
   paragraphs?: string[]
   /** Visible placeholder for text the board still has to supply */
   todo?: string
@@ -22,8 +26,7 @@ export const impressum: LegalPage = {
   sections: [
     {
       heading: 'Verantwortlich für den Inhalt',
-      paragraphs: ['AFC Gladiators beider Basel'],
-      todo: 'Vereinsadresse (Strasse, PLZ, Ort)',
+      address: site.postalAddress,
     },
     {
       heading: 'Kontakt',
@@ -57,7 +60,9 @@ export const datenschutz: LegalPage = {
     },
     {
       heading: 'Verantwortliche Stelle',
-      todo: 'Name und Adresse des Vereins, Kontakt für Datenschutzfragen',
+      address: site.postalAddress,
+      paragraphs: [`E-Mail: ${site.contactEmail}`],
+      todo: 'Kontakt für Datenschutzfragen (falls nicht die allgemeine Adresse)',
     },
     {
       heading: 'Hosting und Server-Logfiles',
