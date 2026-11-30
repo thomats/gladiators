@@ -1,6 +1,6 @@
 <!-- Text styles for articles and simple text pages (max 720px). -->
 <template>
-  <div class="article-body mx-auto flex max-w-prose flex-col gap-6 text-[17px] leading-[1.7] md:text-[19px]">
+  <div class="article-body flex w-full flex-col gap-6 text-[17px] leading-[1.7] md:text-[19px]">
     <slot />
   </div>
 </template>

@@ -50,16 +50,25 @@ useHead({ link: [{ rel: 'canonical', href: pageUrl }] })
 <template>
   <main v-if="post" id="main">
     <article>
-      <UiContainer>
-        <header class="flex flex-col gap-5 pb-8 pt-10 md:gap-7 md:pb-14 md:pt-[88px]">
+      <!--
+        Starts at the same left edge as the body text (720px column below the image), but may run
+        wider to the right, up to the edge of the 1200px site container: 50vw + 320px = distance from
+        the column's left edge to the container's right content edge, capped at 920px.
+      -->
+      <UiContainer width="prose">
+        <header
+          class="flex flex-col gap-5 pb-8 pt-10 md:w-[max(100%,min(920px,calc(50vw_+_320px)))] md:gap-7 md:pb-14 md:pt-[88px]"
+        >
           <div>
             <UiArrowLink href="/news" icon-first direction="left" class="!text-[13px]">{{ ui.news.all }}</UiArrowLink>
           </div>
           <span v-if="meta" class="label !text-[12px] text-grey">{{ meta }}</span>
-          <h1 class="display max-w-[960px] text-[44px] text-purple md:text-[64px] lg:text-[80px]">{{ post.title }}</h1>
+          <h1 class="display break-words text-[44px] text-purple md:text-[64px] lg:text-[80px]">{{ post.title }}</h1>
           <p v-if="post.lead" class="m-0 max-w-[760px] text-[19px] leading-normal md:text-[23px]">{{ post.lead }}</p>
         </header>
+      </UiContainer>
 
+      <UiContainer>
         <figure v-if="post.coverImage?.asset" class="m-0 pr-5 md:pr-0">
           <UiPhotoAccent side="left" class="md:!py-10 md:!pl-10">
             <UiSanityPicture

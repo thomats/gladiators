@@ -14,7 +14,7 @@ useSeoMeta({
   <main id="main" class="py-16 md:py-24">
     <UiContainer width="prose" class="flex flex-col gap-10 md:gap-14">
       <UiSectionHeading overline="Rechtliches" as="h1">{{ page.title }}</UiSectionHeading>
-      <SiteArticleBody class="!mx-0">
+      <SiteArticleBody>
         <template v-for="(section, i) in page.sections" :key="i">
           <h2 v-if="section.heading">{{ section.heading }}</h2>
           <p v-for="(paragraph, j) in section.paragraphs" :key="j">{{ paragraph }}</p>
