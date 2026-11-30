@@ -76,7 +76,7 @@ export const site = {
   url: 'https://baselgladiators.ch',
   contactEmail: 'hello@baselgladiators.ch',
   homeVenue: 'Stadion Rankhof, Basel',
-  /** Club postal address, one entry per line (footer, /kontakt, Impressum, Datenschutz). */
+  /** Club postal address, one entry per line (footer, Impressum, Datenschutz). */
   postalAddress: ['AFC Gladiators beider Basel', 'c/o Thomas Lipp', 'Schlettstadterstrasse 9', '4055 Basel'],
 
   meta: {
@@ -299,7 +299,6 @@ export const ui = {
     stadiumLabel: 'Stadion',
     address: 'Adresse',
     directions: 'Anreise',
-    postal: 'Postadresse Verein',
     googleMaps: 'Google Maps',
     newTab: '(öffnet in neuem Tab)',
     metaTitle: 'Kontakt',

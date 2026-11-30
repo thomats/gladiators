@@ -152,17 +152,6 @@ useHead({ link: [{ rel: 'canonical', href: `${site.url}/kontakt` }] })
               <dt class="label !text-[11px] text-grey md:!text-[12px]">{{ ui.contact.directions }}</dt>
               <dd class="m-0 font-semibold md:text-right">{{ stadium.directions }}</dd>
             </div>
-            <div
-              v-if="site.postalAddress.length"
-              class="flex flex-col gap-1 border-t border-silver py-3.5 md:flex-row md:justify-between md:gap-4"
-            >
-              <dt class="label !text-[11px] text-grey md:!text-[12px]">{{ ui.contact.postal }}</dt>
-              <dd class="m-0 font-semibold md:text-right">
-                <address class="not-italic">
-                  <span v-for="line in site.postalAddress" :key="line" class="block">{{ line }}</span>
-                </address>
-              </dd>
-            </div>
           </dl>
 
           <div class="flex flex-wrap gap-x-7 gap-y-3">
