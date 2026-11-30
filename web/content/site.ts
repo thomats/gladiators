@@ -10,8 +10,12 @@
  */
 
 export interface SiteImage {
-  /** Path in /public or absolute URL */
+  /** Path in /public or absolute URL (fallback, JPEG) */
   src: string
+  /** Optional responsive sources, e.g. '/a-800.jpg 800w, /a-1280.jpg 1280w' */
+  srcset?: string
+  /** Optional AVIF sources in the same `srcset` format (smaller files, used where supported) */
+  srcsetAvif?: string
   alt: string
   width: number
   height: number
@@ -67,8 +71,19 @@ export const site = {
     overlineShort: 'American Football · NLA',
     title: ['Football für', 'beide Basel'],
     text: 'Die AFC Gladiators beider Basel spielen in der Nationalliga A – zu Hause im Stadion Rankhof. Komm ins Stadion und feuere uns an.',
-    // TODO(board): hero photo with usage rights. Until then the hero is shown without a photo.
-    image: null as SiteImage | null,
+    // Files in public/images/hero/, made from the original with macOS `sips`: JPEG 800/1280/1920 px,
+    // AVIF only up to 1440 px (sips writes AVIFs wider than ~1440 px that Chrome can't decode).
+    // When replacing the photo, check that every AVIF actually displays in the browser.
+    // TODO(board): confirm usage rights and the photographer's name for this photo.
+    image: {
+      src: '/images/hero/hero-1920.jpg',
+      srcset: '/images/hero/hero-800.jpg 800w, /images/hero/hero-1280.jpg 1280w, /images/hero/hero-1920.jpg 1920w',
+      srcsetAvif:
+        '/images/hero/hero-800.avif 800w, /images/hero/hero-1280.avif 1280w, /images/hero/hero-1440.avif 1440w',
+      alt: 'Gladiators-Spieler mit der Nummer 2 beim Einlaufen, in der Hand eine violette Rauchfackel',
+      width: 1920,
+      height: 1219,
+    } as SiteImage | null,
   },
 
   // News comes from Sanity (newsPost). Section, nav item and /news appear automatically

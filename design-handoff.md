@@ -29,7 +29,7 @@ No CMS yet (see CLAUDE.md Phase 1). All content goes in `content/site.ts`. News 
 ### Colours (Tailwind theme + CSS variables)
 | Token | Hex |
 |---|---|
-| `purple` | `#532C6D` |
+| `purple` | `#4C2A8A` |
 | `black` | `#231F20` |
 | `silver` | `#CDCBCC` |
 | `lilac` | `#EEE9F2` |
