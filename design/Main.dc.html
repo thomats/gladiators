@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Gladiators beider Basel – Landing Page Desktop</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..900&amp;family=Barlow:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#532C6D}a:hover{color:#231F20}
+.display{font-family:'Saira',sans-serif;text-transform:uppercase;font-stretch:87.5%;font-weight:800;letter-spacing:0.01em;line-height:0.95;margin:0}
+.label{font-family:'Saira',sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:0.12em;font-size:13px}
+.ph{border:2px dashed #CDCBCC;color:#6B6B6B;display:flex;align-items:center;justify-content:center;text-align:center;font:600 11px/1.35 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:0.06em;box-sizing:border-box}
+.ph-dark{border-color:#6B6B6B;color:#CDCBCC}
+.photo{background-color:#2E2A2B;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,0.045) 0 2px,transparent 2px 16px)}
+.todo{background:#EEE9F2;color:#532C6D;font:600 0.8em ui-monospace,Menlo,monospace;padding:2px 6px;border-radius:3px;white-space:nowrap;text-transform:none;letter-spacing:0}
+a:focus-visible,button:focus-visible{outline:3px solid #532C6D;outline-offset:3px}
+.on-dark a{color:#FFFFFF}.on-dark a:hover{color:#CDCBCC}
+.on-dark a:focus-visible{outline-color:#FFFFFF}
+.nav a{color:#231F20;text-decoration:none}.nav a:hover{color:#532C6D}
+.news a{color:#231F20;text-decoration:none}.news a:hover h3{color:#532C6D}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:'Saira',sans-serif;text-transform:uppercase}
+.tbl th{font-weight:600;letter-spacing:0.1em;font-size:12px;color:#6B6B6B;background:#EEE9F2;text-align:left;padding:12px 14px}
+.tbl td{padding:12px 14px;text-align:left;border-bottom:1px solid #EEE9F2;font-size:15px;font-weight:600;color:#231F20}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.n{color:#6B6B6B;width:28px}
+.tbl tr.us td{background:#EEE9F2;color:#532C6D;font-weight:800}
+.team{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.tlogo{width:26px;height:26px;border:2px dashed #CDCBCC;border-radius:50%;box-sizing:border-box;flex-shrink:0}
+.arrow{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+</style>
+</helmet>
+<div style="width: 100%; background: #FFFFFF; color: #231F20; font-family: {{bodyFont}}, sans-serif; font-size: 18px; line-height: 1.55">
+
+<!-- HEADER -->
+<header style="border-bottom: 1px solid #CDCBCC; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 40px; height: 84px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="#top" aria-label="Gladiators beider Basel – Startseite" style="text-decoration: none">
+<img src="/_blob/d29990f91f813e8f3deaaf00e1905565" alt="Gladiators beider Basel" width="213" height="60" style="display: block; width: 213px; height: 60px">
+</a>
+<nav aria-label="Hauptnavigation" class="nav" style="display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<a href="#news" class="label" style="font-size: 14px">News</a>
+<a href="#tabelle" class="label" style="font-size: 14px">Tabelle</a>
+<a href="#partner" class="label" style="font-size: 14px">Partner</a>
+<a href="#kontakt" class="label" style="font-size: 14px">Kontakt</a>
+<a href="#tickets" class="label" style="font-size: 14px; background: #532C6D; color: #FFFFFF; padding: 14px 24px; border-radius: 4px; letter-spacing: 0.1em">Tickets</a>
+</nav>
+</div>
+</header>
+
+<!-- HERO -->
+<section id="top" class="photo on-dark" style="position: relative; color: #FFFFFF">
+<div style="position: absolute; right: 24px; top: 20px" class="ph ph-dark"><span style="padding: 8px 12px">Hero-Foto · Platzhalter<br>Nutzungsrechte klären</span></div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 160px 40px 96px; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; align-items: center; gap: 14px">
+<span class="label" style="color: #CDCBCC">American Football · Nationalliga A</span>
+</div>
+<h1 class="display" style="font-size: 120px; max-width: 900px; color: #FFFFFF">Football für<br>beide Basel</h1>
+<p style="margin: 0; max-width: 620px; font-size: 21px; color: #CDCBCC">Die AFC Gladiators beider Basel spielen in der Nationalliga A – zu Hause im Stadion Rankhof. Komm ins Stadion und feuere uns an.</p>
+<div style="display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px">
+<a href="#tickets" class="label" style="background: #FFFFFF; color: #532C6D; padding: 18px 32px; border-radius: 4px; text-decoration: none; font-size: 15px">Tickets</a>
+<a href="#tabelle" class="label" style="border: 2px solid #CDCBCC; color: #FFFFFF; padding: 16px 30px; border-radius: 4px; text-decoration: none; font-size: 15px">Zur Tabelle</a>
+</div>
+</div>
+</section>
+
+<!-- NEWS -->
+<section id="news" class="news" style="background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 112px 40px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span class="label" style="color: #6B6B6B">Aktuell</span>
+<h2 class="display" style="font-size: 64px; color: #532C6D">News</h2>
+</div>
+<a href="/news" class="label" style="font-size: 14px; color: #532C6D">Alle News →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<a href="/news" style="flex: 999 1 560px; display: flex; flex-direction: column; gap: 20px">
+<div style="position: relative; padding: 32px 0 32px 32px">
+<div aria-hidden="true" style="position: absolute; top: 0; left: 0; bottom: 0; width: 72%; background: #532C6D; border-radius: 4px; clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%)"></div>
+<div class="photo ph ph-dark" style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px">Newsbild · Platzhalter</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span class="label" style="color: #6B6B6B; font-size: 12px">TT.MM.JJJJ · NLA</span>
+<h3 class="display" style="font-size: 40px">TODO: Schlagzeile der neusten News</h3>
+<p style="margin: 0; color: #6B6B6B">TODO: Kurztext, zwei bis drei Zeilen, damit man weiss, worum es geht.</p>
+</div>
+</a>
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 32px; padding-top: 32px">
+<a href="/news" style="display: flex; flex-direction: column; gap: 16px">
+<div class="photo ph ph-dark" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 4px">Newsbild</div>
+<span class="label" style="color: #6B6B6B; font-size: 12px">TT.MM.JJJJ · Junioren</span>
+<h3 class="display" style="font-size: 24px">TODO: Schlagzeile</h3>
+</a>
+<a href="/news" style="display: flex; flex-direction: column; gap: 16px">
+<div class="photo ph ph-dark" style="width: 100%; aspect-ratio: 16 / 9; border-radius: 4px">Newsbild</div>
+<span class="label" style="color: #6B6B6B; font-size: 12px">TT.MM.JJJJ · Verein</span>
+<h3 class="display" style="font-size: 24px">TODO: Schlagzeile</h3>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TABELLE -->
+<section id="tabelle" style="background: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 40px 112px">
+<div class="on-dark" style="background: #231F20; border-radius: 8px; padding: 40px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 1 1 600px; background: #FFFFFF; border-radius: 4px; overflow-x: auto">
+<table class="tbl">
+<caption style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Tabelle Nationalliga A</caption>
+<thead><tr><th></th><th>Team</th><th>Sp</th><th>S</th><th>N</th><th>PF</th><th>PA</th><th>Pct</th></tr></thead>
+<tbody>
+<tr><td class="n">1</td><td><span class="team"><span class="tlogo"></span>Bern Grizzlies</span></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>–</td></tr>
+<tr><td class="n">2</td><td><span class="team"><span class="tlogo"></span>Calanda Broncos</span></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>–</td></tr>
+<tr><td class="n">3</td><td><span class="team"><span class="tlogo"></span>Winterthur Warriors</span></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>–</td></tr>
+<tr class="us"><td class="n" style="color: #532C6D">4</td><td><span class="team"><img src="/_blob/1178ee559a40a86db158ebfa3d521976" alt="" width="25" height="26" style="display: block; width: 25px; height: 26px"> Basel Gladiators</span></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>–</td></tr>
+<tr><td class="n">5</td><td><span class="team"><span class="tlogo"></span>Geneva Seahawks</span></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>–</td></tr>
+<tr><td class="n">6</td><td><span class="team"><span class="tlogo"></span>St. Gallen Bears</span></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>–</td></tr>
+<tr><td class="n">7</td><td><span class="team"><span class="tlogo"></span>Thun Tigers</span></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>–</td></tr>
+<tr><td class="n">8</td><td><span class="team"><span class="tlogo"></span>Langenthal Invaders</span></td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>–</td></tr>
+</tbody>
+</table>
+</div>
+<div style="flex: 0 0 auto; display: flex; flex-direction: column; gap: 24px">
+<h2 class="display" style="font-size: 60px; color: #FFFFFF; white-space: nowrap">Tabelle NLA<br><span style="color: #CDCBCC">Saison 2027</span></h2>
+<a href="/tabelle" class="label arrow" style="font-size: 14px"><svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 6h20M15 1l5 5-5 5"/></svg> Ganze Tabelle</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- TICKETS -->
+<section id="tickets" style="background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 40px 112px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 28px">
+<span class="label" style="color: #6B6B6B">Tickets</span>
+<h2 class="display" style="font-size: 64px; color: #532C6D">Sichere dir jetzt deine Tickets</h2>
+<dl style="margin: 0; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #CDCBCC"><dt class="label" style="color: #6B6B6B; font-size: 12px">Nächstes Heimspiel</dt><dd style="margin: 0; font-weight: 600">TT.MM.JJJJ · <span class="todo">TODO: Kickoff</span></dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #CDCBCC"><dt class="label" style="color: #6B6B6B; font-size: 12px">Gegner</dt><dd style="margin: 0; font-weight: 600"><span class="todo">TODO: Gegner</span></dd></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid #CDCBCC; border-bottom: 1px solid #CDCBCC"><dt class="label" style="color: #6B6B6B; font-size: 12px">Ort</dt><dd style="margin: 0; font-weight: 600">Stadion Rankhof, Basel</dd></div>
+</dl>
+<div><a href="#tickets" class="label arrow" style="background: #532C6D; color: #FFFFFF; padding: 18px 28px; border-radius: 4px; font-size: 15px">Zum Ticketshop <svg aria-hidden="true" width="22" height="12" viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a></div>
+</div>
+<div style="flex: 1.4 1 480px; position: relative; padding: 40px 40px 40px 0">
+<div aria-hidden="true" style="position: absolute; top: 0; right: 0; bottom: 0; width: 72%; background: #532C6D; border-radius: 4px; clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%)"></div>
+<div class="photo ph ph-dark" style="position: relative; width: 100%; aspect-ratio: 3 / 2; border-radius: 4px">Action-Foto · Platzhalter</div>
+</div>
+</div>
+</section>
+
+<!-- PARTNER -->
+<section id="partner" style="background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 40px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<span class="label" style="color: #6B6B6B">Partner</span>
+<h2 class="display" style="font-size: 48px; color: #532C6D">Unsere Partner</h2>
+</div>
+<a href="mailto:hello@baselgladiators.ch?subject=Partnerschaft" class="label" style="font-size: 14px">Partner werden →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<div class="ph" style="flex: 1 1 180px; height: 104px">Partner-Logo</div>
+<div class="ph" style="flex: 1 1 180px; height: 104px">Partner-Logo</div>
+<div class="ph" style="flex: 1 1 180px; height: 104px">Partner-Logo</div>
+<div class="ph" style="flex: 1 1 180px; height: 104px">Partner-Logo</div>
+<div class="ph" style="flex: 1 1 180px; height: 104px">Partner-Logo</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer id="kontakt" class="on-dark" style="background: #532C6D; color: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 32px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between">
+<img src="/_blob/4afbe01d94e4e632d59715a0e79ae65e" alt="Gladiators beider Basel" width="255" height="72" style="display: block; width: 255px; height: 72px">
+<div style="display: flex; flex-wrap: wrap; gap: 64px; font-size: 16px">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="label" style="color: #CDCBCC; font-size: 12px">Kontakt</span>
+<a href="mailto:hello@baselgladiators.ch">hello@baselgladiators.ch</a>
+<span>Stadion Rankhof, Basel</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="label" style="color: #CDCBCC; font-size: 12px">Mitspielen</span>
+<a href="mailto:hello@baselgladiators.ch?subject=Probetraining">Probetraining anfragen</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="label" style="color: #CDCBCC; font-size: 12px">Folge uns</span>
+<span>Instagram <span class="todo">TODO</span></span>
+<span>Facebook <span class="todo">TODO</span></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span class="label" style="color: #CDCBCC; font-size: 12px">Rechtliches</span>
+<a href="#impressum">Impressum</a>
+<a href="#datenschutz">Datenschutz</a>
+</div>
+</div>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.25); padding-top: 24px; font-size: 14px; color: #CDCBCC">© 2026 AFC Gladiators beider Basel</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"bodyFont":{"editor":"enum","options":["Barlow","Inter"],"default":"Barlow","section":"Typografie"},"$preview":{"width":1440,"height":3950}}'>
+class Component extends DCLogic {
+renderVals() {
+return { bodyFont: this.props.bodyFont ?? 'Barlow' };
+}
+}
+</script>
+</body>
+</html>
