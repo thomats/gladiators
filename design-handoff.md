@@ -16,6 +16,7 @@ The artboard HTML files are in `design/` (`Main` = landing desktop, `Mobile` = l
 | Landing page | `/` | Ship now |
 | News overview | `/news` | Designed; ship now only if there are real articles (hardcoded in `content/site.ts`), otherwise hide |
 | News article | `/news/[slug]` | Same as above |
+| Kontakt | `/kontakt` | Ship now (see §5) |
 | Impressum, Datenschutz | `/impressum`, `/datenschutz` | Required. Simple text pages using the article body styles. Text: `TODO` (board) |
 
 No CMS yet (see CLAUDE.md Phase 1). All content goes in `content/site.ts`. News articles for now: an array in `content/site.ts`, shaped like the future Sanity `newsPost`, so migration is a copy job.
@@ -29,7 +30,7 @@ No CMS yet (see CLAUDE.md Phase 1). All content goes in `content/site.ts`. News 
 ### Colours (Tailwind theme + CSS variables)
 | Token | Hex |
 |---|---|
-| `purple` | `#4C2A8A` |
+| `purple` | `#4C2A8A` (changed 30.11.2026, was #532C6D; logo SVGs keep their own colours) |
 | `black` | `#231F20` |
 | `silver` | `#CDCBCC` |
 | `lilac` | `#EEE9F2` |
@@ -82,8 +83,8 @@ Props: `side: 'left' | 'right'`, `color` (purple on white/lilac; silver or lilac
 `components/ui`: `Button` (primary: purple bg/white text; on dark: white bg/purple text; outline: 2px purple or silver), `ArrowLink` (label + 22×12 arrow icon), `Section`, `Container`, `Chip`.
 
 `components/site`:
-- `SiteHeader`: white, 84px (mobile 64px), bottom border silver. Desktop: horizontal logo (213×60) + nav (News · Tabelle · Partner · Kontakt) + purple "Tickets" button. Mobile: shield (44×46) + "Tickets" button + hamburger (menu panel not designed yet: simple full-width list of the same links).
-- `SiteFooter`: purple background; horizontal on-dark logo; columns Kontakt (`hello@baselgladiators.ch`, Stadion Rankhof, Basel) · Mitspielen ("Probetraining anfragen" mailto) · Folge uns (TODO links) · Rechtliches (Impressum, Datenschutz); © line.
+- `SiteHeader`: white, 84px (mobile 64px), bottom border silver. Desktop: horizontal logo (213×60) + nav (News → `/news` · Tabelle → `/#tabelle` · Partner → `/#partner` · Kontakt → `/kontakt`) + purple "Tickets" button. Hide items whose target is hidden. Mobile: shield (44×46) + "Tickets" button + hamburger (menu panel not designed yet: simple full-width list of the same links).
+- `SiteFooter`: **black** (`#231F20`) background (purple footer made the on-dark logo unreadable); horizontal on-dark logo; columns Kontakt (`hello@baselgladiators.ch`, Stadion Rankhof, Basel) · Mitspielen ("Probetraining anfragen" mailto) · Folge uns (TODO links) · Rechtliches (Impressum, Datenschutz); © line.
 - `HeroSection`: full-width photo with dark treatment, overline "American Football · Nationalliga A", H1 "Football für beide Basel", intro text, buttons "Tickets" (white) and "Zur Tabelle" (outline). No stars.
 - `NewsTeaser` (variants `featured` / `small` / `row` for mobile lists), `NewsGrid`.
 - `StandingsPanel`: dark (`black`) rounded panel. White table card on one side; heading on the other: "Tabelle NLA" (white) / "Saison 2027" (silver), both `white-space: nowrap`, **top-aligned** with the table; arrow link "Ganze Tabelle" (hide until `/tabelle` exists). Table in Saira uppercase: rank · logo+team · Sp · S · N · PF · PA · Pct (mobile: rank · team · S · N · Pct). Header row lilac. Gladiators row: lilac bg, purple bold text, real shield. Others: team logo placeholder.
@@ -102,6 +103,15 @@ Props: `side: 'left' | 'right'`, `color` (purple on white/lilac; silver or lilac
 **Article (`/news/[slug]`)**: Header → "← Alle News" → date · category → H1 (purple) → lead → cover with `PhotoAccent` (left) + caption → body (720px) → "Weitere News" (3) → Footer.
 
 ---
+
+**Kontakt (`/kontakt`)**: Header →
+1. Intro: label "Kontakt", H1 "Schreib uns" (96 → 56, purple), intro paragraph, `hello@baselgladiators.ch` as a large mailto link (display font, `font-stretch: 75%`, 48 → 28px, purple, 4px purple underline).
+2. Four topics as **open columns, no boxes**: each has a 1px silver line on top, label, H2 (30 → 24, purple), one line of text, arrow link "E-Mail schreiben". The whole column is one mailto link with a prefilled subject (Probetraining, Partnerschaft, Medienanfrage, Anfrage); all go to `hello@` until the club has dedicated addresses. Hover: underline the H2. Desktop 4 columns (gap 32/40px); mobile stacked.
+3. Training: same dark rounded panel as the standings panel. Left: H2 "Training" (white) + "Winter · bis 28.03.2027" (silver), short note, white button "Probetraining anfragen" (mailto). Right: rows Tage / Zeit / Ort in display font (30 → 24px, white) with silver labels; "Karte öffnen ↗" as its own line under the place name (12px gap), linking to OpenStreetMap. Data: Dienstag & Freitag, 20:30–22:00, Kunstrasen St. Jakob. Keep it in one place (`site.ts` → Sanity `trainingInfo`), so the season can change without code. The note "melde dich vorher kurz, damit wir dich erwarten" still needs the club's OK.
+4. Stadion Rankhof: label "Heimspiele", H2, rows Adresse (Grenzacherstrasse 405, 4058 Basel; to be confirmed by the club) / Anreise (TODO, hide) / Postadresse Verein (TODO, hide), external links "Route in OpenStreetMap ↗" and "Google Maps ↗". Right: `PhotoAccent` side right with a stadium photo (hide the photo block until there's one with rights). **No map embeds.**
+→ Footer.
+
+No contact form (would need a backend or a third-party service).
 
 ## 6. Assets
 

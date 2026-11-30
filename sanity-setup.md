@@ -43,7 +43,7 @@ Use the content model in `CLAUDE.md`, with these additions from the design:
 | `newsPost` | add `category`: `'nla' \| 'u19' \| 'u16' \| 'flag' \| 'verein'` (drives filter chips); `lead` (= excerpt, max ~200 chars, shown on teasers); `coverImage` with required `alt` and optional `credit` ("Foto: …"); body = portable text with h2, link, image (+alt, caption, credit) and a `quote` block (`text`, `attribution`) |
 | `club` (new) | `name`, `shortName`, `logo` (+ `logoPermission: boolean`). Used by `game.opponent` (reference instead of a string) and by the standings table. Seed with the 8 NLA teams: Bern Grizzlies, Calanda Broncos, Winterthur Warriors, Basel Gladiators, Geneva Seahawks, St. Gallen Bears, Thun Tigers, Langenthal Invaders |
 | `game` | `opponent → club`; keep everything else |
-| `siteSettings` | `heroImage` (+alt), `heroClaim`, `heroText`, `ticketShopUrl`, `contactEmail`, `socialLinks[]`, `trainingInfo`, `nextHomeGameOverride → game`, `offSeasonMessage` (text shown in the Tickets section when no home game is scheduled) |
+| `siteSettings` | `heroImage` (+alt), `heroClaim`, `heroText`, `ticketShopUrl`, `contactEmail`, `socialLinks[]`, `trainingInfo` (object: `seasonLabel` e.g. "Winter", `validUntil` date, `sessions[]` {days, start, end}, `locationName`, `mapUrl`, `note`), `nextHomeGameOverride → game`, `offSeasonMessage` (text shown in the Tickets section when no home game is scheduled) |
 | `sponsor` | add `showOnWebsite` (permission to display) |
 
 Rules for every schema:
