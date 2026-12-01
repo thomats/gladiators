@@ -4,6 +4,7 @@ import { site, ui } from '~~/content/site'
 const mailto = (subject?: string) =>
   `mailto:${site.contactEmail}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`
 const year = new Date().getFullYear()
+const links = await useMainNav()
 </script>
 
 <template>
@@ -24,13 +25,10 @@ const year = new Date().getFullYear()
             <h2 class="label !text-[11px] text-silver md:!text-[12px]">{{ ui.footer.play }}</h2>
             <a :href="mailto(site.footer.trialTrainingSubject)">{{ ui.footer.trialTraining }}</a>
           </div>
-          <div class="flex flex-col gap-2 md:gap-2.5">
-            <h2 class="label !text-[11px] text-silver md:!text-[12px]">{{ ui.footer.contact }}</h2>
-            <address class="flex flex-col not-italic">
-              <span v-for="line in site.postalAddress" :key="line">{{ line }}</span>
-            </address>
-            <a :href="mailto()">{{ site.contactEmail }}</a>
-          </div>
+          <nav :aria-label="ui.footer.nav" class="flex flex-col gap-2 md:gap-2.5">
+            <h2 class="label !text-[11px] text-silver md:!text-[12px]">{{ ui.footer.nav }}</h2>
+            <a v-for="link in links" :key="link.href" :href="link.href">{{ link.label }}</a>
+          </nav>
           <div v-if="site.footer.socialLinks.length" class="flex flex-col gap-2 md:gap-2.5">
             <h2 class="label !text-[11px] text-silver md:!text-[12px]">{{ ui.footer.follow }}</h2>
             <a

@@ -1,21 +1,11 @@
 <script setup lang="ts">
 import { site, ui } from '~~/content/site'
 
-const newsCount = await useNewsCount()
+const links = await useMainNav()
 
 // Ticket buttons go straight to the ticket shop when there is one, otherwise to the section on the landing page.
 const ticketsHref = site.tickets.ticketShopUrl ?? '/#tickets'
 const ticketsExternal = Boolean(site.tickets.ticketShopUrl)
-
-// Only link to sections/pages that actually exist (no broken links).
-const links = computed(() =>
-  [
-    newsCount.value > 0 && { href: '/news', label: ui.nav.news },
-    { href: '/#tabelle', label: ui.nav.standings },
-    site.partners.length > 0 && { href: '/#partner', label: ui.nav.partners },
-    { href: '/kontakt', label: ui.nav.contact },
-  ].filter((l): l is { href: string; label: string } => Boolean(l)),
-)
 
 const menuOpen = ref(false)
 const route = useRoute()
