@@ -10,10 +10,11 @@ export interface NavLink {
  * Only links to sections/pages that actually exist (no broken links).
  */
 export async function useMainNav() {
-  const newsCount = await useNewsCount()
+  const [newsCount, teams] = await Promise.all([useNewsCount(), useTeams()])
   return computed<NavLink[]>(() =>
     [
       newsCount.value > 0 && { href: '/news', label: ui.nav.news },
+      teams.value[0] && { href: `/teams/${teams.value[0].slug}`, label: ui.nav.teams },
       { href: '/#tabelle', label: ui.nav.standings },
       site.partners.length > 0 && { href: '/#partner', label: ui.nav.partners },
       { href: '/kontakt', label: ui.nav.contact },

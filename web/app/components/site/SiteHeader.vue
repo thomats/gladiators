@@ -9,6 +9,9 @@ const ticketsExternal = Boolean(site.tickets.ticketShopUrl)
 
 const menuOpen = ref(false)
 const route = useRoute()
+
+// "Teams" stays marked on every team page (the nav links to the first team only).
+const isCurrent = (href: string) => href.startsWith('/teams/') && route.path.startsWith('/teams/')
 watch(() => route.fullPath, () => (menuOpen.value = false))
 
 function onKeydown(e: KeyboardEvent) {
@@ -42,7 +45,9 @@ function onKeydown(e: KeyboardEvent) {
           v-for="link in links"
           :key="link.href"
           :href="link.href"
-          class="label !text-[14px] !text-black no-underline hover:!text-purple"
+          :aria-current="isCurrent(link.href) ? 'page' : undefined"
+          class="label !text-[14px] hover:!text-purple"
+          :class="isCurrent(link.href) ? '!text-purple underline underline-offset-[6px]' : '!text-black no-underline'"
         >{{ link.label }}</a>
         <a
           :href="ticketsHref"
@@ -85,7 +90,9 @@ function onKeydown(e: KeyboardEvent) {
         <li v-for="link in links" :key="link.href" class="border-b border-lilac last:border-0">
           <a
             :href="link.href"
-            class="label flex min-h-14 items-center px-5 !text-[15px] !text-black no-underline hover:!text-purple"
+            :aria-current="isCurrent(link.href) ? 'page' : undefined"
+            class="label flex min-h-14 items-center px-5 !text-[15px] no-underline hover:!text-purple"
+            :class="isCurrent(link.href) ? '!text-purple' : '!text-black'"
             @click="menuOpen = false"
           >{{ link.label }}</a>
         </li>

@@ -15,11 +15,139 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type TeamReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "team";
+};
+
 export type SanityImageAssetReference = {
   _ref: string;
   _type: "reference";
   _weak?: boolean;
   [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type Staff = {
+  _id: string;
+  _type: "staff";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  role?: string;
+  team?: TeamReference;
+  photo?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  order?: number;
+  showOnWebsite?: boolean;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x?: number;
+  y?: number;
+  height?: number;
+  width?: number;
+};
+
+export type Player = {
+  _id: string;
+  _type: "player";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  firstName?: string;
+  lastName?: string;
+  lastInitial?: string;
+  number?: number;
+  position?:
+    | "QB"
+    | "RB"
+    | "FB"
+    | "WR"
+    | "TE"
+    | "OL"
+    | "DL"
+    | "LB"
+    | "CB"
+    | "S"
+    | "K"
+    | "P"
+    | "LS";
+  team?: TeamReference;
+  photo?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  isMinor?: boolean;
+  consentPhotoAndName?: boolean;
+  showOnWebsite?: boolean;
+};
+
+export type SeasonReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "season";
+};
+
+export type Team = {
+  _id: string;
+  _type: "team";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  slug?: Slug;
+  shortName?: string;
+  league?: string;
+  season?: SeasonReference;
+  description?: string;
+  teamPhoto?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    credit?: string;
+    _type: "image";
+  };
+  order?: number;
+  showOnWebsite?: boolean;
+};
+
+export type Season = {
+  _id: string;
+  _type: "season";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  year?: number;
+  label?: string;
+};
+
+export type Slug = {
+  _type: "slug";
+  current?: string;
+  source?: string;
 };
 
 export type NewsPost = {
@@ -79,28 +207,6 @@ export type NewsPost = {
         _key: string;
       }
   >;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
-};
-
-export type Slug = {
-  _type: "slug";
-  current?: string;
-  source?: string;
 };
 
 export type SanityReleaseMetadata = {
@@ -239,11 +345,17 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
+  | TeamReference
   | SanityImageAssetReference
-  | NewsPost
+  | Staff
   | SanityImageCrop
   | SanityImageHotspot
+  | Player
+  | SeasonReference
+  | Team
+  | Season
   | Slug
+  | NewsPost
   | SanityReleaseMetadata
   | SystemRelease
   | SanityImagePaletteSwatch
@@ -371,6 +483,80 @@ export type NEWS_POST_QUERY_RESULT = {
 // Query: *[_type == "newsPost" && defined(slug.current)].slug.current
 export type NEWS_SLUGS_QUERY_RESULT = Array<string>;
 
+// Source: ../web/app/queries/teams.ts
+// Variable: TEAMS_QUERY
+// Query: *[_type == "team" && showOnWebsite == true && defined(slug.current)] | order(order asc, name asc) {    _id,    name,    shortName,    "slug": slug.current  }
+export type TEAMS_QUERY_RESULT = Array<{
+  _id: string;
+  name: string | null;
+  shortName: string | null;
+  slug: string;
+}>;
+
+// Source: ../web/app/queries/teams.ts
+// Variable: TEAM_SLUGS_QUERY
+// Query: *[_type == "team" && showOnWebsite == true && defined(slug.current)] | order(order asc, name asc).slug.current
+export type TEAM_SLUGS_QUERY_RESULT = Array<string>;
+
+// Source: ../web/app/queries/teams.ts
+// Variable: TEAM_PAGE_QUERY
+// Query: *[_type == "team" && showOnWebsite == true && defined(slug.current) && slug.current == $slug][0] {    _id,    name,    shortName,    league,    description,    "season": season->{ year, label },    teamPhoto { asset, hotspot, crop, alt, credit },    "players": *[_type == "player" && showOnWebsite == true && team._ref == ^._id] {      _id,      firstName,      "lastName": select(isMinor == true && consentPhotoAndName != true => null, lastName),      "lastInitial": select(isMinor == true && consentPhotoAndName != true => lastInitial, null),      number,      position,      "photo": select(isMinor == true && consentPhotoAndName != true => null, photo { asset, hotspot, crop })    },    "staff": *[_type == "staff" && showOnWebsite == true && team._ref == ^._id] | order(order asc, name asc) {      _id,      name,      role,      photo { asset, hotspot, crop }    }  }
+export type TEAM_PAGE_QUERY_RESULT = {
+  _id: string;
+  name: string | null;
+  shortName: string | null;
+  league: string | null;
+  description: string | null;
+  season: {
+    year: number | null;
+    label: string | null;
+  } | null;
+  teamPhoto: {
+    asset: SanityImageAssetReference | null;
+    hotspot: SanityImageHotspot | null;
+    crop: SanityImageCrop | null;
+    alt: string | null;
+    credit: string | null;
+  } | null;
+  players: Array<{
+    _id: string;
+    firstName: string | null;
+    lastName: null | string;
+    lastInitial: string | null;
+    number: number | null;
+    position:
+      | "CB"
+      | "DL"
+      | "FB"
+      | "K"
+      | "LB"
+      | "LS"
+      | "OL"
+      | "P"
+      | "QB"
+      | "RB"
+      | "S"
+      | "TE"
+      | "WR"
+      | null;
+    photo: null | {
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+    };
+  }>;
+  staff: Array<{
+    _id: string;
+    name: string | null;
+    role: string | null;
+    photo: {
+      asset: SanityImageAssetReference | null;
+      hotspot: SanityImageHotspot | null;
+      crop: SanityImageCrop | null;
+    } | null;
+  }>;
+} | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -379,6 +565,9 @@ declare global {
     '*[_type == "newsPost" && defined(slug.current)] | order(publishedAt desc) {\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  category,\n  lead,\n  coverImage { asset, hotspot, crop, alt }\n}': NEWS_LIST_QUERY_RESULT;
     '\n  *[_type == "newsPost" && defined(slug.current) && slug.current == $slug][0] {\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    category,\n    lead,\n    coverImage { asset, hotspot, crop, alt, credit },\n    body,\n    "more": *[_type == "newsPost" && defined(slug.current) && slug.current != ^.slug.current] | order(publishedAt desc)[0...3] {\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  category,\n  lead,\n  coverImage { asset, hotspot, crop, alt }\n}\n  }\n': NEWS_POST_QUERY_RESULT;
     '*[_type == "newsPost" && defined(slug.current)].slug.current': NEWS_SLUGS_QUERY_RESULT;
+    '\n  *[_type == "team" && showOnWebsite == true && defined(slug.current)] | order(order asc, name asc) {\n    _id,\n    name,\n    shortName,\n    "slug": slug.current\n  }\n': TEAMS_QUERY_RESULT;
+    '*[_type == "team" && showOnWebsite == true && defined(slug.current)] | order(order asc, name asc).slug.current': TEAM_SLUGS_QUERY_RESULT;
+    '\n  *[_type == "team" && showOnWebsite == true && defined(slug.current) && slug.current == $slug][0] {\n    _id,\n    name,\n    shortName,\n    league,\n    description,\n    "season": season->{ year, label },\n    teamPhoto { asset, hotspot, crop, alt, credit },\n    "players": *[_type == "player" && showOnWebsite == true && team._ref == ^._id] {\n      _id,\n      firstName,\n      "lastName": select(isMinor == true && consentPhotoAndName != true => null, lastName),\n      "lastInitial": select(isMinor == true && consentPhotoAndName != true => lastInitial, null),\n      number,\n      position,\n      "photo": select(isMinor == true && consentPhotoAndName != true => null, photo { asset, hotspot, crop })\n    },\n    "staff": *[_type == "staff" && showOnWebsite == true && team._ref == ^._id] | order(order asc, name asc) {\n      _id,\n      name,\n      role,\n      photo { asset, hotspot, crop }\n    }\n  }\n': TEAM_PAGE_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

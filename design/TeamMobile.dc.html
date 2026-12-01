@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>Gladiators – Team NLA (Mobile)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..900&amp;family=Barlow:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#4C2A8A}a:hover{color:#231F20}
+.display{font-family:'Saira',sans-serif;text-transform:uppercase;font-stretch:87.5%;font-weight:800;letter-spacing:0.01em;line-height:0.95;margin:0}
+.label{font-family:'Saira',sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:0.12em;font-size:12px}
+.ph{border:2px dashed #CDCBCC;color:#6B6B6B;display:flex;align-items:center;justify-content:center;text-align:center;font:600 10px/1.35 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:0.06em;box-sizing:border-box}
+.ph-dark{border-color:#6B6B6B;color:#CDCBCC}
+.photo{background-color:#2E2A2B;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,0.045) 0 2px,transparent 2px 16px)}
+.todo{background:#EEE9F2;color:#4C2A8A;font:600 0.8em ui-monospace,Menlo,monospace;padding:2px 6px;border-radius:3px;white-space:nowrap;text-transform:none;letter-spacing:0}
+a:focus-visible,button:focus-visible{outline:3px solid #4C2A8A;outline-offset:3px}
+.on-dark a{color:#FFFFFF}.on-dark a:hover{color:#CDCBCC}
+.on-dark a:focus-visible{outline-color:#FFFFFF}
+.news a{color:#231F20;text-decoration:none}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-family:'Saira',sans-serif;text-transform:uppercase}
+.tbl th{font-weight:600;letter-spacing:0.1em;font-size:12px;color:#6B6B6B;background:#EEE9F2;text-align:left;padding:12px 14px}
+.tbl td{padding:12px 14px;text-align:left;border-bottom:1px solid #EEE9F2;font-size:15px;font-weight:600;color:#231F20}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.n{color:#6B6B6B;width:28px}
+.tbl tr.us td{background:#EEE9F2;color:#4C2A8A;font-weight:800}
+.team{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.tlogo{width:26px;height:26px;border:2px dashed #CDCBCC;border-radius:50%;box-sizing:border-box;flex-shrink:0}
+.arrow{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.pcard{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pimg{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden}
+.pband{position:absolute;left:0;right:0;bottom:0;height:34%;background:#4C2A8A;clip-path:polygon(0 38%,100% 0,100% 100%,0 100%)}
+.pnum{position:absolute;left:14px;bottom:8px;color:#FFFFFF;font-family:'Saira',sans-serif;font-weight:800;font-stretch:62.5%;line-height:1}
+.pfirst{font-family:'Saira',sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:0.1em;color:#6B6B6B}
+.plast{font-family:'Saira',sans-serif;text-transform:uppercase;font-weight:800;font-stretch:87.5%;line-height:1;color:#231F20;margin:0}
+.ppos{font-family:'Saira',sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:0.1em;color:#4C2A8A}
+.noimg{background:#EEE9F2;display:flex;align-items:center;justify-content:center}
+</style>
+</helmet>
+<div style="width: 390px; background: #FFFFFF; color: #231F20; font-family: {{bodyFont}}, sans-serif; font-size: 17px; line-height: 1.55">
+
+<!-- HEADER -->
+<header style="border-bottom: 1px solid #CDCBCC; height: 64px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between">
+<a href="/" aria-label="Gladiators beider Basel – Startseite" style="text-decoration: none">
+<img src="/_blob/1178ee559a40a86db158ebfa3d521976" alt="Gladiators beider Basel" width="44" height="46" style="display: block; width: 44px; height: 46px">
+</a>
+<div style="display: flex; align-items: center; gap: 8px">
+<a href="/#tickets" class="label" style="background: #4C2A8A; color: #FFFFFF; padding: 12px 16px; border-radius: 4px; text-decoration: none">Tickets</a>
+<button type="button" aria-label="Menü öffnen" style="width: 44px; height: 44px; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; color: #231F20; padding: 0">
+<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+</div>
+</header>
+
+
+<main>
+<section style="padding: 40px 20px 48px; display: flex; flex-direction: column; gap: 20px">
+<nav aria-label="Teams" style="display: flex; gap: 8px; flex-wrap: wrap">
+<a href="/teams/nla" aria-current="page" class="label" style="background: #4C2A8A; color: #FFFFFF; border: 2px solid #4C2A8A; padding: 10px 16px; border-radius: 999px; font-size: 13px; text-decoration: none; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">NLA</a>
+<a href="/teams/u19" class="label" style="background: #FFFFFF; color: #231F20; border: 2px solid #CDCBCC; padding: 10px 16px; border-radius: 999px; font-size: 13px; text-decoration: none; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">U19</a>
+<a href="/teams/u16" class="label" style="background: #FFFFFF; color: #231F20; border: 2px solid #CDCBCC; padding: 10px 16px; border-radius: 999px; font-size: 13px; text-decoration: none; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center">U16</a>
+</nav>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: 8px">
+<span class="label" style="color: #6B6B6B; font-size: 11px">Nationalliga A · Saison 2027</span>
+<h1 class="display" style="font-size: 56px; color: #4C2A8A">Herren NLA</h1>
+</div>
+<p style="margin: 0">Unser Fanionteam in der höchsten Schweizer Liga. Heimspiele im Stadion Rankhof.</p>
+<div style="position: relative; padding: 20px 0 20px 20px; margin-top: 8px"><div aria-hidden="true" style="position: absolute; top: 0; left: 0; bottom: 0; width: 72%; background: #4C2A8A; border-radius: 4px; clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%)"></div><div class="photo ph ph-dark" style="position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px">Teamfoto</div></div>
+</section>
+<div style="padding: 0 20px 72px; display: flex; flex-direction: column; gap: 48px">
+<section aria-label="Offense" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid #CDCBCC; padding-bottom: 12px">
+<h2 class="display" style="font-size: 28px; color: #4C2A8A">Offense</h2>
+<span class="label" style="color: #6B6B6B; font-size: 12px">6 Spieler</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px">
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div><div class="pband" aria-hidden="true"></div><span class="pnum" style="font-size: 40px">00</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">QB</span>
+</div>
+</article>
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div><div class="pband" aria-hidden="true"></div><span class="pnum" style="font-size: 40px">00</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">RB</span>
+</div>
+</article>
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div><div class="pband" aria-hidden="true"></div><span class="pnum" style="font-size: 40px">00</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">WR</span>
+</div>
+</article>
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div><div class="pband" aria-hidden="true"></div><span class="pnum" style="font-size: 40px">00</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">WR</span>
+</div>
+</article>
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div><div class="pband" aria-hidden="true"></div><span class="pnum" style="font-size: 40px">00</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">WR</span>
+</div>
+</article>
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div><div class="pband" aria-hidden="true"></div><span class="pnum" style="font-size: 40px">00</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">TE</span>
+</div>
+</article>
+</div>
+</section>
+<section aria-label="Defense" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid #CDCBCC; padding-bottom: 12px">
+<h2 class="display" style="font-size: 28px; color: #4C2A8A">Defense</h2>
+<span class="label" style="color: #6B6B6B; font-size: 12px">6 Spieler</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px">
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div><div class="pband" aria-hidden="true"></div><span class="pnum" style="font-size: 40px">00</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">DL</span>
+</div>
+</article>
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div><div class="pband" aria-hidden="true"></div><span class="pnum" style="font-size: 40px">00</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">DL</span>
+</div>
+</article>
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div><div class="pband" aria-hidden="true"></div><span class="pnum" style="font-size: 40px">00</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">DL</span>
+</div>
+</article>
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div><div class="pband" aria-hidden="true"></div><span class="pnum" style="font-size: 40px">00</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">LB</span>
+</div>
+</article>
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div><div class="pband" aria-hidden="true"></div><span class="pnum" style="font-size: 40px">00</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">LB</span>
+</div>
+</article>
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div><div class="pband" aria-hidden="true"></div><span class="pnum" style="font-size: 40px">00</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">LB</span>
+</div>
+</article>
+</div>
+</section>
+<section aria-label="Special Teams" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid #CDCBCC; padding-bottom: 12px">
+<h2 class="display" style="font-size: 28px; color: #4C2A8A">Special Teams</h2>
+<span class="label" style="color: #6B6B6B; font-size: 12px">2 Spieler</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px">
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div><div class="pband" aria-hidden="true"></div><span class="pnum" style="font-size: 40px">00</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">K</span>
+</div>
+</article>
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div><div class="pband" aria-hidden="true"></div><span class="pnum" style="font-size: 40px">00</span></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">P</span>
+</div>
+</article>
+</div>
+</section>
+<section aria-label="Coaches &amp; Staff" style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; align-items: baseline; gap: 14px; border-bottom: 1px solid #CDCBCC; padding-bottom: 12px">
+<h2 class="display" style="font-size: 28px; color: #4C2A8A">Coaches &amp; Staff</h2>
+<span class="label" style="color: #6B6B6B; font-size: 12px">2 Personen</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px">
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">Head Coach</span>
+</div>
+</article>
+<article class="pcard">
+<div class="pimg"><div class="photo ph ph-dark" style="position: absolute; inset: 0">Porträt</div></div>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span class="pfirst" style="font-size: 11px">Vorname</span>
+<h3 class="plast" style="font-size: 20px">Nachname</h3>
+<span class="ppos" style="font-size: 11px">Offensive Coordinator</span>
+</div>
+</article>
+</div>
+</section>
+</div>
+</main>
+
+<!-- FOOTER -->
+<footer id="kontakt" class="on-dark" style="background: #231F20; color: #FFFFFF; padding: 48px 20px 28px; display: flex; flex-direction: column; gap: 32px; font-size: 16px">
+<img src="/_blob/4afbe01d94e4e632d59715a0e79ae65e" alt="Gladiators beider Basel" width="220" height="62" style="display: block; width: 220px; height: 62px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label" style="color: #CDCBCC; font-size: 11px">Kontakt</span>
+<a href="mailto:hello@baselgladiators.ch">hello@baselgladiators.ch</a>
+<span>Stadion Rankhof, Basel</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label" style="color: #CDCBCC; font-size: 11px">Mitspielen</span>
+<a href="mailto:hello@baselgladiators.ch?subject=Probetraining">Probetraining anfragen</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span class="label" style="color: #CDCBCC; font-size: 11px">Folge uns</span>
+<span>Instagram <span class="todo">TODO</span></span>
+<span>Facebook <span class="todo">TODO</span></span>
+</div>
+<div style="display: flex; gap: 24px">
+<a href="#impressum">Impressum</a>
+<a href="#datenschutz">Datenschutz</a>
+</div>
+<div style="border-top: 1px solid rgba(255,255,255,0.25); padding-top: 20px; font-size: 13px; color: #CDCBCC">© 2026 AFC Gladiators beider Basel</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"bodyFont":{"editor":"enum","options":["Barlow","Inter"],"default":"Barlow","section":"Typografie"},"$preview":{"width":390,"height":4150}}'>
+class Component extends DCLogic {
+renderVals() {
+return { bodyFont: this.props.bodyFont ?? 'Barlow' };
+}
+}
+</script>
+</body>
+</html>

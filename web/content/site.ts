@@ -230,6 +230,7 @@ export const ui = {
   menuClose: 'Menü schliessen',
   nav: {
     news: 'News',
+    teams: 'Teams',
     standings: 'Tabelle',
     partners: 'Partner',
     contact: 'Kontakt',
@@ -314,6 +315,23 @@ export const ui = {
     legal: 'Rechtliches',
     imprint: 'Impressum',
     privacy: 'Datenschutz',
+  },
+  teams: {
+    switcher: 'Teams',
+    season: 'Saison',
+    groups: {
+      offense: 'Offense',
+      defense: 'Defense',
+      specialTeams: 'Special Teams',
+      staff: 'Coaches & Staff',
+    },
+    players: (n: number) => `${n} Spieler`,
+    people: (n: number) => (n === 1 ? '1 Person' : `${n} Personen`),
+    rosterComing: (year?: string | null) =>
+      year ? `Der Kader für die Saison ${year} folgt.` : 'Der Kader folgt.',
+    portrait: (name: string) => `Porträt von ${name}`,
+    number: 'Nummer',
+    metaDescription: (team: string) => `Kader und Staff der ${team} der AFC Gladiators beider Basel.`,
   },
   photoCredit: 'Foto',
 }
