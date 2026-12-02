@@ -2,7 +2,7 @@ import {defineConfig} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
-import {playerTemplates, structure} from './structure'
+import {playerTemplates, SINGLETON_TYPES, sponsorTemplates, structure} from './structure'
 
 export default defineConfig({
   name: 'default',
@@ -16,13 +16,23 @@ export default defineConfig({
 
   schema: {
     types: schemaTypes,
-    // "Neuer Spieler NLA/U19/U16" presets team and isMinor.
-    templates: (prev) => [...prev, ...playerTemplates],
+    // "Neuer Spieler NLA/U19/U16" presets team and isMinor; "Neuer Sponsor (Gold)" presets the tier.
+    // Singletons get no template, so they can't be created a second time.
+    templates: (prev) => [
+      ...prev.filter((t) => !SINGLETON_TYPES.has(t.schemaType)),
+      ...playerTemplates,
+      ...sponsorTemplates,
+    ],
   },
 
   document: {
     // Seasons are only created from their own list, not from the global "+" menu.
     newDocumentOptions: (prev, {creationContext}) =>
       creationContext.type === 'global' ? prev.filter((t) => t.templateId !== 'season') : prev,
+    // Singletons (Partner-Seite) can be edited and published, but not deleted, duplicated or unpublished.
+    actions: (prev, {schemaType}) =>
+      SINGLETON_TYPES.has(schemaType)
+        ? prev.filter(({action}) => action && !['delete', 'duplicate', 'unpublish'].includes(action))
+        : prev,
   },
 })

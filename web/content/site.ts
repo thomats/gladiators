@@ -143,6 +143,9 @@ export const site = {
   // TODO(board): partner logos + permission to show them. Section hidden while empty.
   partners: [] as Partner[],
 
+  // /partner: fallback for "Sponsoring anfragen" until the Partner-Seite in Sanity has its own address.
+  sponsorEmail: 'sponsors@baselgladiators.ch',
+
   // /kontakt (design-handoff.md §5). Optional entries (null) are hidden until they are filled in.
   contact: {
     intro:
@@ -285,6 +288,27 @@ export const ui = {
     tbd: 'TBD',
   },
   partners: { overline: 'Partner', title: 'Unsere Partner', become: 'Partner werden' },
+  partnerPage: {
+    overline: 'Partner',
+    title: 'Unsere Partner',
+    become: 'Partner werden',
+    tiers: {
+      hauptsponsor: 'Hauptsponsor',
+      gold: 'Gold-Partner',
+      silber: 'Silber-Partner',
+      bronze: 'Bronze-Partner',
+    },
+    toWebsite: 'Zur Website',
+    sponsoring: 'Sponsoring',
+    becomeTitle: 'Partner werden',
+    request: 'Sponsoring anfragen',
+    requestSubject: 'Partnerschaft',
+    dossier: 'Sponsoring-Dossier (PDF)',
+    newTab: '(öffnet in neuem Tab)',
+    metaTitle: 'Partner',
+    metaDescription:
+      'Die Partner und Sponsoren der AFC Gladiators beider Basel – und wie dein Unternehmen Football in Basel unterstützen kann.',
+  },
   contact: {
     overline: 'Kontakt',
     title: 'Schreib uns',

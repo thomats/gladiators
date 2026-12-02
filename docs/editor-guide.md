@@ -54,3 +54,50 @@ Hat ein anderer Spieler im selben Team schon dieselbe Nummer, zeigt das Studio e
 Beim Spieler oder Staff «Auf der Website anzeigen» abhaken und veröffentlichen. Wer das Team ganz verlässt, kann auch gelöscht werden.
 
 Nach dem Veröffentlichen dauert es ein bis zwei Minuten, bis die Änderung auf der Website sichtbar ist.
+
+## Partner und Sponsoren
+
+Alles für die Seite «Partner» findest du im Studio unter **Partner**:
+
+- **Partner-Seite**: die Texte der Seite, die Vorteile, das Foto und das Sponsoring-Dossier. Dieses Dokument gibt es nur einmal.
+- **Sponsoren**: alle Partner, nach Stufe sortiert.
+
+### Einen Sponsor hinzufügen
+
+1. **Partner → Sponsoren** öffnen und die richtige Stufe wählen. Die Stufe entspricht dem Paket im Vertrag:
+   - Franchise → **Hauptsponsor**
+   - All-Pro → **Gold-Partner**
+   - Starter → **Silber-Partner**
+   - Rookie → **Bronze-Partner**
+2. Oben auf **+** klicken. Die Stufe ist dann schon eingetragen.
+3. **Name** eingeben. Er wird auch als Beschreibung des Logos für Screenreader verwendet.
+4. **Logo** hochladen (siehe unten).
+5. Optional die **Website** des Partners (mit `https://`). Das Logo verlinkt dann dorthin.
+6. Nur beim Hauptsponsor: optional eine **Beschreibung** mit ein bis zwei Sätzen zur Zusammenarbeit.
+7. **Reihenfolge**: kleinste Zahl zuerst. Ohne Zahl werden die Partner alphabetisch sortiert.
+8. **Veröffentlichen** klicken.
+
+**«Auf der Website anzeigen» erst ankreuzen, wenn der Partner die Verwendung seines Logos erlaubt hat.** Bis dahin bleibt der Partner im Studio, erscheint aber nirgends auf der Website.
+
+### Logos
+
+- Am besten als **SVG**. Sonst als **PNG mit transparentem Hintergrund**, mindestens 600 px breit.
+- Keine JPG-Logos mit weissem Kasten: Die Logos stehen auf einer hellvioletten Fläche.
+- Das Logo wird nie abgeschnitten oder verzerrt, sondern passend verkleinert. Sehr breite oder sehr hohe Logos erscheinen deshalb kleiner. Wenn möglich, beim Partner eine kompakte Version anfragen.
+
+### Partner-Seite bearbeiten
+
+Unter **Partner → Partner-Seite**:
+
+- **Einleitung**: der Satz unter «Unsere Partner».
+- **Text "Partner werden"**: die Einleitung im unteren Abschnitt.
+- **Vorteile**: höchstens 6, je mit Titel und einem Satz. Die Reihenfolge änderst du durch Ziehen.
+- **Spieltag-Foto**: erscheint neben «Partner werden». Hotspot auf das Wichtigste setzen, Alternativtext ausfüllen. Ohne Foto wird der Abschnitt ohne Bild angezeigt.
+- **Sponsoring-Dossier (PDF)**: hier das aktuelle Dossier hochladen (z. B. `Gladiators_Sponsoring_2027.pdf`). Ohne Datei erscheint der Button «Sponsoring-Dossier (PDF)» nicht. Für ein neues Dossier einfach die Datei ersetzen und veröffentlichen.
+- **Kontakt-E-Mail**: Empfänger für «Sponsoring anfragen».
+
+Danach **Veröffentlichen** klicken.
+
+### Einen Partner von der Website nehmen
+
+«Auf der Website anzeigen» abhaken und veröffentlichen. Endet die Partnerschaft ganz, kann der Sponsor auch gelöscht werden.

@@ -4,11 +4,12 @@
  * - primary: purple bg / white text (on light backgrounds)
  * - inverse: white bg / purple text (on purple or black)
  * - outline: 2px silver border, white text (on dark)
+ * - secondary: 2px purple border, purple text (on light backgrounds)
  */
 withDefaults(
   defineProps<{
     href: string
-    variant?: 'primary' | 'inverse' | 'outline'
+    variant?: 'primary' | 'inverse' | 'outline' | 'secondary'
     arrow?: boolean
     external?: boolean
   }>(),
@@ -26,6 +27,7 @@ withDefaults(
       'bg-purple !text-white hover:bg-black': variant === 'primary',
       'bg-white !text-purple hover:bg-lilac': variant === 'inverse',
       'border-2 border-silver !text-white hover:border-white': variant === 'outline',
+      'border-2 border-purple !text-purple hover:border-black hover:!text-black': variant === 'secondary',
     }"
   >
     <slot />

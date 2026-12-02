@@ -11,7 +11,9 @@ const menuOpen = ref(false)
 const route = useRoute()
 
 // "Teams" stays marked on every team page (the nav links to the first team only).
-const isCurrent = (href: string) => href.startsWith('/teams/') && route.path.startsWith('/teams/')
+// Teams: every team page counts as current. Partner: the page itself.
+const isCurrent = (href: string) =>
+  href.startsWith('/teams/') ? route.path.startsWith('/teams/') : href === '/partner' && route.path === href
 watch(() => route.fullPath, () => (menuOpen.value = false))
 
 function onKeydown(e: KeyboardEvent) {

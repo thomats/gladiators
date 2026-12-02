@@ -3,6 +3,10 @@ import type {InitialValueResolverContext, Template} from 'sanity'
 import {UsersIcon} from '@sanity/icons/Users'
 import {UserIcon} from '@sanity/icons/User'
 import {CalendarIcon} from '@sanity/icons/Calendar'
+import {HeartIcon} from '@sanity/icons/Heart'
+import {DocumentTextIcon} from '@sanity/icons/DocumentText'
+import {SPONSOR_TIERS} from './schemaTypes/sponsor'
+import {PARTNER_PAGE_ID} from './schemaTypes/partnerPage'
 
 /**
  * Teams with their own player list and "new player" template.
@@ -34,6 +38,17 @@ export const playerTemplates: Template[] = ROSTER_TEAMS.map((t) => ({
     }
   },
 }))
+
+/** "Neuer Sponsor (Gold)" etc.: presets the tier when creating from a tier list. */
+export const sponsorTemplates: Template[] = SPONSOR_TIERS.map((t) => ({
+  id: `sponsor-${t.value}`,
+  title: `Neuer Sponsor (${t.short})`,
+  schemaType: 'sponsor',
+  value: {tier: t.value, showOnWebsite: false},
+}))
+
+/** Types that only exist once and are opened from the structure, never created via "+". */
+export const SINGLETON_TYPES = new Set(['partnerPage'])
 
 export const structure: StructureResolver = (S) =>
   S.list()
@@ -67,6 +82,51 @@ export const structure: StructureResolver = (S) =>
                   ),
               ),
               S.documentTypeListItem('staff').title('Staff'),
+            ]),
+        ),
+      S.listItem()
+        .title('Partner')
+        .icon(HeartIcon)
+        .child(
+          S.list()
+            .title('Partner')
+            .items([
+              S.listItem()
+                .id(PARTNER_PAGE_ID)
+                .title('Partner-Seite')
+                .icon(DocumentTextIcon)
+                .child(S.document().schemaType('partnerPage').documentId(PARTNER_PAGE_ID).title('Partner-Seite')),
+              S.listItem()
+                .id('sponsors')
+                .title('Sponsoren')
+                .icon(HeartIcon)
+                .child(
+                  S.list()
+                    .title('Sponsoren')
+                    .items([
+                      ...SPONSOR_TIERS.map((t) =>
+                        S.listItem()
+                          .id(`sponsors-${t.value}`)
+                          .title(t.title)
+                          .child(
+                            S.documentList()
+                              .id(`sponsors-${t.value}`)
+                              .title(t.title)
+                              .schemaType('sponsor')
+                              .apiVersion(API_VERSION)
+                              .filter('_type == "sponsor" && tier == $tier')
+                              .params({tier: t.value})
+                              .defaultOrdering([
+                                {field: 'order', direction: 'asc'},
+                                {field: 'name', direction: 'asc'},
+                              ])
+                              .initialValueTemplates([S.initialValueTemplateItem(`sponsor-${t.value}`)]),
+                          ),
+                      ),
+                      S.divider(),
+                      S.documentTypeListItem('sponsor').title('Alle Sponsoren'),
+                    ]),
+                ),
             ]),
         ),
       S.divider(),

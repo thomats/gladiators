@@ -26,5 +26,19 @@ export function useSanityImage() {
     return b.url()
   }
 
-  return { url }
+  /**
+   * Logo URL: never cropped. SVGs are served as they are (sharp at any size); raster logos are
+   * scaled down only (fit=max) in a format that keeps transparency (WebP/AVIF, else the original PNG).
+   */
+  function logoUrl(image: SanityImageSource, width: number): string {
+    if (isSvg(image)) return builder.image(image).url()
+    return builder.image(image).width(Math.round(width)).fit('max').auto('format').url()
+  }
+
+  return { url, logoUrl }
+}
+
+/** Asset ids end in the file extension: image-<hash>-<w>x<h>-svg */
+export function isSvg(image: SanityImageSource): boolean {
+  return /-svg$/.test(image.asset?._ref ?? '')
 }

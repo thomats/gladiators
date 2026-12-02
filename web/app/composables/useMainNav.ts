@@ -1,4 +1,4 @@
-import { site, ui } from '~~/content/site'
+import { ui } from '~~/content/site'
 
 export interface NavLink {
   href: string
@@ -16,7 +16,7 @@ export async function useMainNav() {
       newsCount.value > 0 && { href: '/news', label: ui.nav.news },
       teams.value[0] && { href: `/teams/${teams.value[0].slug}`, label: ui.nav.teams },
       { href: '/#tabelle', label: ui.nav.standings },
-      site.partners.length > 0 && { href: '/#partner', label: ui.nav.partners },
+      { href: '/partner', label: ui.nav.partners },
       { href: '/kontakt', label: ui.nav.contact },
     ].filter((l): l is NavLink => Boolean(l)),
   )
