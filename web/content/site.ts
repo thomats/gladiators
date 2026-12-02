@@ -213,6 +213,16 @@ export const site = {
     // Hidden until the Impressum/Datenschutz texts are final. Set to true to show the "Rechtliches" column.
     // Note: CLAUDE.md requires both pages to be reachable from every page once the site is live.
     showLegalLinks: false,
+    // Logos of supporting organisations in the footer's bottom bar (white versions for the purple footer).
+    supporters: [
+      {
+        name: 'J+S – Jugend+Sport',
+        url: 'https://www.jugendundsport.ch',
+        logo: '/logo/partners/jugend-und-sport.png',
+        width: 300,
+        height: 306,
+      },
+    ],
   },
 }
 
@@ -340,6 +350,8 @@ export const ui = {
     legal: 'Rechtliches',
     imprint: 'Impressum',
     privacy: 'Datenschutz',
+    supporters: 'Unterstützt von',
+    newTab: '(öffnet in neuem Tab)',
   },
   teams: {
     switcher: 'Teams',

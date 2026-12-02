@@ -48,8 +48,30 @@ const links = await useMainNav()
           </div>
         </div>
       </div>
-      <div class="border-t border-white/25 pt-5 text-[13px] text-silver md:pt-6 md:text-[14px]">
-        © {{ year }} {{ site.name }}
+      <div
+        class="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-t border-white/25 pt-5 text-[13px] text-silver md:pt-6 md:text-[14px]"
+      >
+        <span>© {{ year }} {{ site.name }}</span>
+        <ul v-if="site.footer.supporters.length" :aria-label="ui.footer.supporters" class="m-0 flex list-none items-center gap-6 p-0">
+          <li v-for="supporter in site.footer.supporters" :key="supporter.url">
+            <a
+              :href="supporter.url"
+              target="_blank"
+              rel="noopener"
+              class="block rounded-sm opacity-90 transition-opacity hover:opacity-100"
+            >
+              <img
+                :src="supporter.logo"
+                :alt="supporter.name"
+                :width="supporter.width"
+                :height="supporter.height"
+                loading="lazy"
+                class="h-10 w-auto md:h-12"
+              >
+              <span class="sr-only">{{ ui.footer.newTab }}</span>
+            </a>
+          </li>
+        </ul>
       </div>
     </UiContainer>
   </footer>
