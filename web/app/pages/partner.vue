@@ -33,6 +33,13 @@ const TILE_TIERS = [
     tile: 'h-[72px] !p-2.5 md:h-[104px] md:!p-6',
     sizes: '(min-width: 1200px) 150px, (min-width: 768px) 13vw, 20vw',
   },
+  // Funding bodies and associations: same tiles as Bronze; name-only entries show the name as text.
+  {
+    tier: 'weitere',
+    grid: 'grid-cols-3 md:grid-cols-5',
+    tile: 'h-[72px] !p-2.5 md:h-[104px] md:!p-6',
+    sizes: '(min-width: 1200px) 150px, (min-width: 768px) 13vw, 20vw',
+  },
 ] as const
 
 const tileGroups = computed(() =>
@@ -84,7 +91,7 @@ useHead({ link: [{ rel: 'canonical', href: pageUrl }] })
       <UiButton href="#partner-werden" class="w-full md:w-auto">{{ ui.partnerPage.become }}</UiButton>
     </UiContainer>
 
-    <!-- 2–5. Sponsors by tier; empty tiers are left out -->
+    <!-- 2–6. Sponsors by tier, then "Weitere Partner"; empty tiers are left out -->
     <UiContainer
       v-if="sponsors.length"
       class="flex flex-col gap-12 pb-[72px] md:gap-20 md:pb-28"

@@ -4,12 +4,15 @@ import {HeartIcon} from '@sanity/icons/Heart'
 /**
  * Tiers = packages in the sponsoring dossier 2027 (Franchise, All-Pro, Starter, Rookie).
  * The value is what the website groups by; the title helps editors match the contract.
+ * "weitere" is not a package: public funding bodies and institutional partners (J+S, cantonal
+ * sports funds, associations). Their logo is optional because some only want their name listed.
  */
 export const SPONSOR_TIERS = [
   {value: 'hauptsponsor', title: 'Hauptsponsor (Franchise)', short: 'Hauptsponsor'},
   {value: 'gold', title: 'Gold-Partner (All-Pro)', short: 'Gold'},
   {value: 'silber', title: 'Silber-Partner (Starter)', short: 'Silber'},
   {value: 'bronze', title: 'Bronze-Partner (Rookie)', short: 'Bronze'},
+  {value: 'weitere', title: 'Weitere Partner (Förderstellen, Verbände)', short: 'Weitere'},
 ] as const
 
 export type SponsorTier = (typeof SPONSOR_TIERS)[number]['value']
@@ -31,7 +34,7 @@ export const sponsor = defineType({
       name: 'tier',
       title: 'Stufe',
       type: 'string',
-      description: 'Paket laut Vertrag: Franchise = Hauptsponsor, All-Pro = Gold, Starter = Silber, Rookie = Bronze.',
+      description: 'Paket laut Vertrag: Franchise = Hauptsponsor, All-Pro = Gold, Starter = Silber, Rookie = Bronze. Förderstellen und Verbände (z. B. J+S, Sportfonds) ohne Paket: Weitere Partner.',
       options: {list: SPONSOR_TIERS.map(({value, title}) => ({value, title})), layout: 'radio'},
       validation: (rule) => rule.required(),
     }),
@@ -39,9 +42,13 @@ export const sponsor = defineType({
       name: 'logo',
       title: 'Logo',
       type: 'image',
-      description: 'Am besten SVG, sonst PNG mit transparentem Hintergrund, mind. 600 px breit.',
+      description:
+        'Am besten SVG, sonst PNG mit transparentem Hintergrund, mind. 600 px breit. Bei «Weitere Partner» freiwillig: ohne Logo wird der Name angezeigt.',
       options: {accept: 'image/svg+xml,image/png'},
-      validation: (rule) => rule.required(),
+      validation: (rule) =>
+        rule.custom((logo, {document}) =>
+          document?.tier === 'weitere' || logo ? true : 'Bitte ein Logo hochladen (nur bei «Weitere Partner» freiwillig).',
+        ),
     }),
     defineField({
       name: 'url',

@@ -69,15 +69,24 @@ Alles für die Seite «Partner» findest du im Studio unter **Partner**:
    - All-Pro → **Gold-Partner**
    - Starter → **Silber-Partner**
    - Rookie → **Bronze-Partner**
+   - Kein Paket, sondern Förderstelle, Fonds oder Verband (z. B. J+S, Swisslos-Sportfonds, Gemeinde) → **Weitere Partner**
 2. Oben auf **+** klicken. Die Stufe ist dann schon eingetragen.
 3. **Name** eingeben. Er wird auch als Beschreibung des Logos für Screenreader verwendet.
-4. **Logo** hochladen (siehe unten).
+4. **Logo** hochladen (siehe unten). Nur bei «Weitere Partner» freiwillig: Ohne Logo steht der Name in der Kachel.
 5. Optional die **Website** des Partners (mit `https://`). Das Logo verlinkt dann dorthin.
 6. Nur beim Hauptsponsor: optional eine **Beschreibung** mit ein bis zwei Sätzen zur Zusammenarbeit.
 7. **Reihenfolge**: kleinste Zahl zuerst. Ohne Zahl werden die Partner alphabetisch sortiert.
 8. **Veröffentlichen** klicken.
 
 **«Auf der Website anzeigen» erst ankreuzen, wenn der Partner die Verwendung seines Logos erlaubt hat.** Bis dahin bleibt der Partner im Studio, erscheint aber nirgends auf der Website.
+
+### Förderstellen und Verbände («Weitere Partner»)
+
+Für Organisationen, die uns unterstützen, ohne ein Sponsoring-Paket gekauft zu haben, etwa J+S, kantonale Sportfonds, Swisslos, Gemeinden oder Verbände.
+
+- Sie erscheinen auf der Partner-Seite ganz unten im Abschnitt **«Weitere Partner»**, gleich gross wie die Bronze-Partner. Ohne Einträge wird der Abschnitt nicht angezeigt.
+- **Vorher die Vorgaben der Förderstelle prüfen.** Viele Fonds verlangen ein bestimmtes Logo (Farbversion, Mindestgrösse) oder einen bestimmten Wortlaut, z. B. «unterstützt durch». Manche möchten nur mit Namen und ohne Logo genannt werden. Im Zweifel bei der Förderstelle nachfragen. Einen besonderen Wortlaut kann die Website zurzeit nicht anzeigen. Melde dich in diesem Fall bei der Person, die die Website betreut.
+- Auch hier gilt: **«Auf der Website anzeigen»** erst ankreuzen, wenn die Verwendung erlaubt ist.
 
 ### Logos
 

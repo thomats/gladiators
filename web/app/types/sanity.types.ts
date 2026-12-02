@@ -83,7 +83,7 @@ export type Sponsor = {
   _updatedAt: string;
   _rev: string;
   name?: string;
-  tier?: "hauptsponsor" | "gold" | "silber" | "bronze";
+  tier?: "hauptsponsor" | "gold" | "silber" | "bronze" | "weitere";
   logo?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -547,7 +547,7 @@ export type NEWS_SLUGS_QUERY_RESULT = Array<string>;
 
 // Source: ../web/app/queries/partner.ts
 // Variable: PARTNER_PAGE_QUERY
-// Query: {  "page": *[_type == "partnerPage" && _id == "partnerPage"][0] {    intro,    becomePartnerText,    benefits[] { _key, title, text },    photo { asset, hotspot, crop, alt, credit },    "dossierUrl": dossier.asset->url,    contactEmail  },  "sponsors": *[_type == "sponsor" && showOnWebsite == true && defined(name) && tier in ["hauptsponsor", "gold", "silber", "bronze"]]    | order(coalesce(order, 9999) asc, name asc) {      _id,      name,      tier,      url,      "description": select(tier == "hauptsponsor" => description, null),      logo { asset }    }}
+// Query: {  "page": *[_type == "partnerPage" && _id == "partnerPage"][0] {    intro,    becomePartnerText,    benefits[] { _key, title, text },    photo { asset, hotspot, crop, alt, credit },    "dossierUrl": dossier.asset->url,    contactEmail  },  "sponsors": *[_type == "sponsor" && showOnWebsite == true && defined(name) && tier in ["hauptsponsor", "gold", "silber", "bronze", "weitere"]]    | order(coalesce(order, 9999) asc, name asc) {      _id,      name,      tier,      url,      "description": select(tier == "hauptsponsor" => description, null),      logo { asset }    }}
 export type PARTNER_PAGE_QUERY_RESULT = {
   page: {
     intro: string | null;
@@ -570,7 +570,7 @@ export type PARTNER_PAGE_QUERY_RESULT = {
   sponsors: Array<{
     _id: string;
     name: string;
-    tier: "bronze" | "gold" | "hauptsponsor" | "silber" | null;
+    tier: "bronze" | "gold" | "hauptsponsor" | "silber" | "weitere" | null;
     url: string | null;
     description: string | null;
     logo: {
@@ -661,7 +661,7 @@ declare global {
     '*[_type == "newsPost" && defined(slug.current)] | order(publishedAt desc) {\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  category,\n  lead,\n  coverImage { asset, hotspot, crop, alt }\n}': NEWS_LIST_QUERY_RESULT;
     '\n  *[_type == "newsPost" && defined(slug.current) && slug.current == $slug][0] {\n    _id,\n    title,\n    "slug": slug.current,\n    publishedAt,\n    category,\n    lead,\n    coverImage { asset, hotspot, crop, alt, credit },\n    body,\n    "more": *[_type == "newsPost" && defined(slug.current) && slug.current != ^.slug.current] | order(publishedAt desc)[0...3] {\n  _id,\n  title,\n  "slug": slug.current,\n  publishedAt,\n  category,\n  lead,\n  coverImage { asset, hotspot, crop, alt }\n}\n  }\n': NEWS_POST_QUERY_RESULT;
     '*[_type == "newsPost" && defined(slug.current)].slug.current': NEWS_SLUGS_QUERY_RESULT;
-    '{\n  "page": *[_type == "partnerPage" && _id == "partnerPage"][0] {\n    intro,\n    becomePartnerText,\n    benefits[] { _key, title, text },\n    photo { asset, hotspot, crop, alt, credit },\n    "dossierUrl": dossier.asset->url,\n    contactEmail\n  },\n  "sponsors": *[_type == "sponsor" && showOnWebsite == true && defined(name) && tier in ["hauptsponsor", "gold", "silber", "bronze"]]\n    | order(coalesce(order, 9999) asc, name asc) {\n      _id,\n      name,\n      tier,\n      url,\n      "description": select(tier == "hauptsponsor" => description, null),\n      logo { asset }\n    }\n}': PARTNER_PAGE_QUERY_RESULT;
+    '{\n  "page": *[_type == "partnerPage" && _id == "partnerPage"][0] {\n    intro,\n    becomePartnerText,\n    benefits[] { _key, title, text },\n    photo { asset, hotspot, crop, alt, credit },\n    "dossierUrl": dossier.asset->url,\n    contactEmail\n  },\n  "sponsors": *[_type == "sponsor" && showOnWebsite == true && defined(name) && tier in ["hauptsponsor", "gold", "silber", "bronze", "weitere"]]\n    | order(coalesce(order, 9999) asc, name asc) {\n      _id,\n      name,\n      tier,\n      url,\n      "description": select(tier == "hauptsponsor" => description, null),\n      logo { asset }\n    }\n}': PARTNER_PAGE_QUERY_RESULT;
     '\n  *[_type == "team" && showOnWebsite == true && defined(slug.current)] | order(order asc, name asc) {\n    _id,\n    name,\n    shortName,\n    "slug": slug.current\n  }\n': TEAMS_QUERY_RESULT;
     '*[_type == "team" && showOnWebsite == true && defined(slug.current)] | order(order asc, name asc).slug.current': TEAM_SLUGS_QUERY_RESULT;
     '\n  *[_type == "team" && showOnWebsite == true && defined(slug.current) && slug.current == $slug][0] {\n    _id,\n    name,\n    shortName,\n    league,\n    description,\n    "season": season->{ year, label },\n    teamPhoto { asset, hotspot, crop, alt, credit },\n    "players": *[_type == "player" && showOnWebsite == true && team._ref == ^._id] {\n      _id,\n      firstName,\n      "lastName": select(isMinor == true && consentPhotoAndName != true => null, lastName),\n      "lastInitial": select(isMinor == true && consentPhotoAndName != true => lastInitial, null),\n      number,\n      position,\n      "photo": select(isMinor == true && consentPhotoAndName != true => null, photo { asset, hotspot, crop })\n    },\n    "staff": *[_type == "staff" && showOnWebsite == true && team._ref == ^._id] | order(order asc, name asc) {\n      _id,\n      name,\n      role,\n      photo { asset, hotspot, crop }\n    }\n  }\n': TEAM_PAGE_QUERY_RESULT;

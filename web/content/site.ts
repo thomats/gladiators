@@ -297,6 +297,7 @@ export const ui = {
       gold: 'Gold-Partner',
       silber: 'Silber-Partner',
       bronze: 'Bronze-Partner',
+      weitere: 'Weitere Partner',
     },
     toWebsite: 'Zur Website',
     sponsoring: 'Sponsoring',

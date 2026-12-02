@@ -29,9 +29,12 @@ const withoutSponsors = process.env.SEED_WITHOUT_SPONSORS === '1'
 type Shape = 'normal' | 'wide' | 'tall'
 type Seed = {
   n: number
-  tier: 'hauptsponsor' | 'gold' | 'silber' | 'bronze'
+  tier: 'hauptsponsor' | 'gold' | 'silber' | 'bronze' | 'weitere'
   shape?: Shape
-  raster?: boolean
+  /** Local PNG from SEED_IMAGE_DIR instead of a generated SVG (falls back to the SVG if missing) */
+  raster?: string
+  /** No logo at all (only allowed for "weitere"): the tile shows the name */
+  noLogo?: boolean
   url?: boolean
   show?: boolean
   name?: string
@@ -52,12 +55,16 @@ const SPONSORS: Seed[] = [
   {n: 6, tier: 'silber', url: true},
   {n: 7, tier: 'silber', url: true},
   {n: 8, tier: 'silber', url: true},
-  {n: 9, tier: 'bronze', raster: true, url: true},
+  {n: 9, tier: 'bronze', raster: 'logo-raster.png', url: true},
   {n: 10, tier: 'bronze', url: true},
   {n: 11, tier: 'bronze', url: true},
   {n: 12, tier: 'bronze', shape: 'wide', url: true},
   {n: 13, tier: 'bronze', shape: 'tall', url: true},
   {n: 14, tier: 'bronze', url: true},
+  // Weitere Partner (funding bodies, associations): two with logo, one name-only.
+  {n: 16, tier: 'weitere', url: true, name: 'Test Förderstelle 16'},
+  {n: 17, tier: 'weitere', url: true, name: 'Test Verband 17'},
+  {n: 18, tier: 'weitere', noLogo: true, name: 'Test Sportfonds ohne Logo 18'},
   // Hidden: name and logo must never appear in the build.
   {n: 15, tier: 'gold', url: true, show: false, name: 'Test Partner Versteckt'},
 ]
@@ -133,18 +140,19 @@ async function main() {
     return
   }
 
-  const rasterFile = localFile('logo-raster.png')
   for (const s of SPONSORS) {
     const name = s.name ?? `Test Partner ${String(s.n).padStart(2, '0')}`
-    const logo =
-      s.raster && rasterFile
-        ? await uploadImage(createReadStream(rasterFile), 'logo-raster.png')
+    const rasterFile = s.raster ? localFile(s.raster) : null
+    const logo = s.noLogo
+      ? undefined
+      : rasterFile
+        ? await uploadImage(createReadStream(rasterFile), s.raster!)
         : await uploadImage(Buffer.from(logoSvg(s.show === false ? 'Versteckt' : name, s.shape ?? 'normal', s.n)), `logo-${s.n}.svg`)
     await client.create({
       _type: 'sponsor',
       name,
       tier: s.tier,
-      logo,
+      ...(logo && {logo}),
       ...(s.url && {url: `https://example.com/partner-${s.n}`}),
       ...(s.description && {description: s.description}),
       order: s.n,

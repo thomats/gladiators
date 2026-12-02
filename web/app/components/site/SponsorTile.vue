@@ -59,7 +59,7 @@ const image = computed(() => {
     >
     <span
       v-else
-      class="font-display text-center text-[13px] font-semibold uppercase leading-tight tracking-[0.08em] text-grey [overflow-wrap:anywhere] md:text-[15px]"
+      class="font-display hyphens-auto text-center text-[12px] font-semibold uppercase leading-tight tracking-[0.04em] text-grey [overflow-wrap:break-word] md:text-[15px] md:tracking-[0.08em]"
     >{{ name }}</span>
     <span v-if="url" class="sr-only">{{ ui.partnerPage.newTab }}</span>
   </component>

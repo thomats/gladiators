@@ -39,10 +39,13 @@ export const playerTemplates: Template[] = ROSTER_TEAMS.map((t) => ({
   },
 }))
 
+/** Structure list title per tier: the package name, or just "Weitere Partner". */
+const listTitle = (t: (typeof SPONSOR_TIERS)[number]) => (t.value === 'weitere' ? 'Weitere Partner' : t.title)
+
 /** "Neuer Sponsor (Gold)" etc.: presets the tier when creating from a tier list. */
 export const sponsorTemplates: Template[] = SPONSOR_TIERS.map((t) => ({
   id: `sponsor-${t.value}`,
-  title: `Neuer Sponsor (${t.short})`,
+  title: t.value === 'weitere' ? 'Neuer Eintrag (Weitere Partner)' : `Neuer Sponsor (${t.short})`,
   schemaType: 'sponsor',
   value: {tier: t.value, showOnWebsite: false},
 }))
@@ -107,11 +110,11 @@ export const structure: StructureResolver = (S) =>
                       ...SPONSOR_TIERS.map((t) =>
                         S.listItem()
                           .id(`sponsors-${t.value}`)
-                          .title(t.title)
+                          .title(listTitle(t))
                           .child(
                             S.documentList()
                               .id(`sponsors-${t.value}`)
-                              .title(t.title)
+                              .title(listTitle(t))
                               .schemaType('sponsor')
                               .apiVersion(API_VERSION)
                               .filter('_type == "sponsor" && tier == $tier')
