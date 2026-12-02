@@ -91,4 +91,9 @@
   @media (min-width: 768px) {
     .label { font-size: 13px; }
   }
+  /* Stand-in for a missing photo (player cards, team photo): dark striped surface from the mockups */
+  .photo-placeholder {
+    background-color: #2e2a2b;
+    background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / 0.045) 0 2px, transparent 2px 16px);
+  }
 }

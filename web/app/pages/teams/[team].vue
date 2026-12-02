@@ -73,9 +73,12 @@ useHead({ link: [{ rel: 'canonical', href: pageUrl }] })
         <p v-if="team.description" class="m-0 md:max-w-[460px] md:text-[20px]">{{ team.description }}</p>
       </div>
 
-      <figure v-if="hasPhoto" class="m-0 mt-2 lg:mt-0 lg:flex-[1.2_1_480px]">
+      <figure class="m-0 mt-2 lg:mt-0 lg:flex-[1.2_1_480px]">
         <UiPhotoAccent side="left">
+          <!-- No team photo yet: same dark placeholder as the player cards -->
+          <div v-if="!hasPhoto" aria-hidden="true" class="photo-placeholder aspect-video w-full rounded-sm" />
           <UiSanityPicture
+            v-else
             :image="team.teamPhoto"
             :aspect="16 / 9"
             sizes="(min-width: 1200px) 600px, (min-width: 1024px) 50vw, 100vw"

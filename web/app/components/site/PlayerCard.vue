@@ -4,8 +4,8 @@ import type { SanityImageSource } from '~/composables/useSanityImage'
 
 /**
  * Roster card (TEAMS-HANDOFF.md §3, design/PlayerCards.dc.html).
- * Players get the purple band with their number; staff don't. Without a photo, the shield
- * stands in. Minors without consent arrive here already reduced to first name + initial, no photo.
+ * Players get the purple band with their number; staff don't. Without a photo, a dark
+ * striped surface stands in. Minors without consent arrive here already reduced to first name + initial, no photo.
  */
 const props = withDefaults(
   defineProps<{
@@ -48,18 +48,10 @@ const image = computed(() => {
         :alt="image.alt"
         loading="lazy"
         decoding="async"
-        class="absolute inset-0 size-full bg-lilac object-cover"
+        class="photo-placeholder absolute inset-0 size-full object-cover"
       >
-      <div v-else class="absolute inset-0 flex items-center justify-center bg-lilac">
-        <img
-          src="/logo/gladiators-shield.svg"
-          alt=""
-          width="64"
-          height="68"
-          loading="lazy"
-          class="mb-[30%] h-auto w-16 opacity-35"
-        >
-      </div>
+      <!-- No photo: dark striped surface, as in the design mockups -->
+      <div v-else aria-hidden="true" class="photo-placeholder absolute inset-0" />
 
       <template v-if="variant === 'player'">
         <div
@@ -83,3 +75,4 @@ const image = computed(() => {
     </div>
   </article>
 </template>
+
