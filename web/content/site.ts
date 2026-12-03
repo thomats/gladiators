@@ -64,7 +64,7 @@ export interface SocialLink {
 const rankhofImage: SiteImage = {
   src: '/images/stadium/rankhof-1280.jpg',
   srcset: '/images/stadium/rankhof-800.jpg 800w, /images/stadium/rankhof-1280.jpg 1280w',
-  srcsetAvif: '/images/stadium/rankhof-800.avif 800w, /images/stadium/rankhof-1200.avif 1200w',
+  srcsetAvif: '/images/stadium/rankhof-800.avif 800w, /images/stadium/rankhof-1280.avif 1280w',
   alt: 'Haupttribüne des Stadions Rankhof mit dem roten Schriftzug «Rankhof», voll besetzt mit Zuschauern',
   width: 1280,
   height: 853,
