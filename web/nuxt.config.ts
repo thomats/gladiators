@@ -121,6 +121,14 @@ export default defineNuxtConfig({
     },
   },
 
+  runtimeConfig: {
+    public: {
+      // Local preview of teams with "Auf der Website zeigen" switched off: NUXT_PUBLIC_SHOW_HIDDEN_TEAMS=true.
+      // Only honoured by `nuxt dev` (see useShowHiddenTeams); static builds ignore it.
+      showHiddenTeams: false,
+    },
+  },
+
   sanity: {
     // Public values (Free plan dataset is public). No token: never ship one to the client.
     projectId: process.env.NUXT_PUBLIC_SANITY_PROJECT_ID,

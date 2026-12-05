@@ -50,8 +50,10 @@ const image = computed(() => {
         decoding="async"
         class="photo-placeholder absolute inset-0 size-full object-cover"
       >
-      <!-- No photo: dark striped surface, as in the design mockups -->
-      <div v-else aria-hidden="true" class="photo-placeholder absolute inset-0" />
+      <!-- No photo: dark striped surface, as in the design mockups, with a small "Foto folgt" -->
+      <div v-else aria-hidden="true" class="photo-placeholder absolute inset-0 flex items-center justify-center">
+        <span class="font-display text-[11px] font-semibold uppercase tracking-[0.14em] text-silver/80 md:text-[12px]">{{ ui.photoComingSoon }}</span>
+      </div>
 
       <template v-if="variant === 'player'">
         <div

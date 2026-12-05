@@ -7,7 +7,7 @@ const route = useRoute()
 const slug = route.params.team as string
 
 const [{ data: team }, teams] = await Promise.all([
-  useSanityQuery<TEAM_PAGE_QUERY_RESULT>(TEAM_PAGE_QUERY, { slug }),
+  useSanityQuery<TEAM_PAGE_QUERY_RESULT>(TEAM_PAGE_QUERY, { slug, showHiddenTeams: useShowHiddenTeams() }),
   useTeams(),
 ])
 
@@ -76,7 +76,15 @@ useHead({ link: [{ rel: 'canonical', href: pageUrl }] })
       <figure class="m-0 mt-2 lg:mt-0 lg:flex-[1.2_1_480px]">
         <UiPhotoAccent side="left">
           <!-- No team photo yet: same dark placeholder as the player cards -->
-          <div v-if="!hasPhoto" aria-hidden="true" class="photo-placeholder aspect-video w-full rounded-sm" />
+          <div
+            v-if="!hasPhoto"
+            aria-hidden="true"
+            class="photo-placeholder flex aspect-video w-full items-center justify-center rounded-sm"
+          >
+            <span class="font-display text-[12px] font-semibold uppercase tracking-[0.14em] text-silver/80 md:text-[14px]">
+              {{ ui.teamPhotoComingSoon }}
+            </span>
+          </div>
           <UiSanityPicture
             v-else
             :image="team.teamPhoto"

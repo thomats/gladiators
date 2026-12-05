@@ -334,4 +334,7 @@ export const ui = {
     metaDescription: (team: string) => `Kader und Staff der ${team} der AFC Gladiators beider Basel.`,
   },
   photoCredit: 'Foto',
+  // Label on the dark photo placeholders (team photo, player cards)
+  photoComingSoon: 'Foto folgt',
+  teamPhotoComingSoon: 'Teamfoto folgt',
 }

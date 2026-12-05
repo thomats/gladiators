@@ -31,7 +31,7 @@ Hat ein anderer Spieler im selben Team schon dieselbe Nummer, zeigt das Studio e
 - Ruhiger, einfarbiger Hintergrund.
 - Nach dem Hochladen den **Hotspot auf das Gesicht** setzen (auf das Bild klicken, dann den Kreis verschieben). So bleibt das Gesicht auf jeder Bildschirmgrösse sichtbar.
 - Nur Fotos verwenden, für die der Verein die Rechte hat.
-- Ohne Foto zeigt die Website automatisch eine dunkelgraue Fläche als Platzhalter.
+- Ohne Foto zeigt die Website automatisch eine dunkelgraue Fläche mit «Foto folgt» (beim Teamfoto «Teamfoto folgt») als Platzhalter.
 
 ### Minderjährige
 

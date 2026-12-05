@@ -3,8 +3,11 @@ import { defineQuery } from 'groq'
 /**
  * Only published documents are ever returned (no token, perspective "published").
  * Teams, players and staff additionally need showOnWebsite == true.
+ * $showHiddenTeams: only ever true on the local dev server (see useShowHiddenTeams); it lets
+ * hidden teams be previewed. Hidden players and staff stay hidden even then.
  */
-const TEAM = `_type == "team" && showOnWebsite == true && defined(slug.current)`
+const TEAM_PUBLIC = `_type == "team" && showOnWebsite == true && defined(slug.current)`
+const TEAM = `_type == "team" && (showOnWebsite == true || $showHiddenTeams == true) && defined(slug.current)`
 
 /** Header nav, team switcher and prerendering: every team that gets a page. */
 export const TEAMS_QUERY = defineQuery(`
@@ -17,7 +20,7 @@ export const TEAMS_QUERY = defineQuery(`
 `)
 
 /** Build time only (nuxt.config prerender hook). */
-export const TEAM_SLUGS_QUERY = defineQuery(`*[${TEAM}] | order(order asc, name asc).slug.current`)
+export const TEAM_SLUGS_QUERY = defineQuery(`*[${TEAM_PUBLIC}] | order(order asc, name asc).slug.current`)
 
 /**
  * /teams/[team]. Minors without consent: last name and photo are never returned, even if
