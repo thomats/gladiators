@@ -226,6 +226,13 @@ export const site = {
     // lower than square ones so all look about equally big. `url` is optional (no link without it).
     supporters: [
       {
+        name: 'Swiss American Football',
+        url: 'https://www.safv.ch',
+        logo: '/logo/partners/swiss-american-football.png',
+        width: 470,
+        height: 220,
+      },
+      {
         name: 'Swiss Olympic',
         url: 'https://www.swissolympic.ch',
         logo: '/logo/partners/swiss-olympic.svg',
