@@ -12,7 +12,7 @@ const [{ data: team }, teams] = await Promise.all([
 ])
 
 if (!team.value) {
-  throw createError({ statusCode: 404, statusMessage: ui.notFound.title, fatal: true })
+  throw createError({ statusCode: 404, statusMessage: ui.notFound.metaTitle, fatal: true })
 }
 
 const seasonLabel = computed(() => team.value?.season?.label || team.value?.season?.year?.toString() || null)

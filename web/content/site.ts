@@ -291,10 +291,20 @@ export const ui = {
     metaDescription: 'Neuigkeiten der AFC Gladiators beider Basel: Spielberichte, Vorschauen und News aus dem Verein.',
   },
   notFound: {
-    title: 'Seite nicht gefunden',
-    text: 'Diese Seite gibt es nicht (mehr). Vielleicht findest du auf der Startseite, was du suchst.',
+    overline: 'Fehler 404',
+    title: 'Fumble!',
+    lead: 'Diese Seite ist uns aus den Händen gerutscht.',
+    text: 'Die Seite, die du suchst, gibt es nicht (mehr) oder sie hat sich verlaufen. Kein Problem: Wir bringen dich zurück aufs Feld.',
     home: 'Zur Startseite',
-    errorTitle: 'Etwas ist schiefgelaufen',
+    contact: 'Kontakt',
+    /** Browser tab title for a 404 */
+    metaTitle: 'Seite nicht gefunden',
+    // Any other error (e.g. 500)
+    errorOverline: 'Fehler',
+    errorTitle: 'Flagge auf dem Feld!',
+    errorLead: 'Da ist etwas schiefgelaufen.',
+    errorText: 'Versuch es in einem Moment noch einmal. Wenn der Fehler bleibt, schreib uns.',
+    errorMetaTitle: 'Etwas ist schiefgelaufen',
   },
   standings: {
     caption: 'Tabelle Nationalliga A',

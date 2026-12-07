@@ -9,7 +9,7 @@ const slug = route.params.slug as string
 const { data: post } = await useSanityQuery<NEWS_POST_QUERY_RESULT>(NEWS_POST_QUERY, { slug })
 
 if (!post.value) {
-  throw createError({ statusCode: 404, statusMessage: ui.notFound.title, fatal: true })
+  throw createError({ statusCode: 404, statusMessage: ui.notFound.metaTitle, fatal: true })
 }
 
 const meta = computed(() =>

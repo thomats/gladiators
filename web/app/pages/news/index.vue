@@ -11,7 +11,7 @@ const posts = computed(() => data.value ?? [])
 
 // No published posts → this page doesn't exist (it is also left out of the static build).
 if (!posts.value.length) {
-  throw createError({ statusCode: 404, statusMessage: ui.notFound.title, fatal: true })
+  throw createError({ statusCode: 404, statusMessage: ui.notFound.metaTitle, fatal: true })
 }
 
 // Only offer filters for categories that actually have posts.
