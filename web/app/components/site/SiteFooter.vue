@@ -1,10 +1,18 @@
 <script setup lang="ts">
-import { site, ui } from '~~/content/site'
+import { site, ui, type Supporter } from '~~/content/site'
 
 const mailto = (subject?: string) =>
   `mailto:${site.contactEmail}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`
 const year = new Date().getFullYear()
 const links = await useMainNav()
+// The local dev server always shows the legal links, so the pages can be checked before they go live.
+const showLegalLinks = site.footer.showLegalLinks || import.meta.dev
+
+/**
+ * Wide logos get a lower height so they look about as big as square ones while keeping their
+ * aspect ratio (square = full height, 2.3:1 ≈ 75 %). Never taller than the base height.
+ */
+const logoScale = ({ width, height }: Supporter) => Math.min(1, (width / height) ** -0.35).toFixed(3)
 </script>
 
 <template>
@@ -20,6 +28,34 @@ const links = await useMainNav()
           loading="lazy"
           class="h-[95px] w-[90px] shrink-0 md:h-[143px] md:w-[135px]"
         >
+        <!-- "Mitglied von" (J+S, Swiss Olympic): between the badge and the link columns -->
+        <div v-if="site.footer.supporters.length" class="flex flex-col gap-3 md:flex-1 md:items-center">
+          <div class="flex flex-col gap-3 md:gap-4">
+            <h2 class="label !text-[11px] text-silver md:!text-[12px]">{{ ui.footer.supporters }}</h2>
+            <ul class="m-0 flex list-none flex-wrap items-center gap-x-6 gap-y-4 p-0 md:gap-x-8">
+              <li v-for="supporter in site.footer.supporters" :key="supporter.name">
+                <component
+                  :is="supporter.url ? 'a' : 'span'"
+                  :href="supporter.url"
+                  :target="supporter.url ? '_blank' : undefined"
+                  :rel="supporter.url ? 'noopener' : undefined"
+                  class="block rounded-sm opacity-90 transition-opacity hover:opacity-100"
+                >
+                  <img
+                    :src="supporter.logo"
+                    :alt="supporter.name"
+                    :width="supporter.width"
+                    :height="supporter.height"
+                    loading="lazy"
+                    class="h-[calc(2.75rem*var(--logo-scale))] w-auto object-contain md:h-[calc(3.5rem*var(--logo-scale))]"
+                    :style="{ '--logo-scale': logoScale(supporter) }"
+                  >
+                  <span v-if="supporter.url" class="sr-only">{{ ui.footer.newTab }}</span>
+                </component>
+              </li>
+            </ul>
+          </div>
+        </div>
         <div class="flex flex-col gap-8 md:flex-row md:flex-wrap md:gap-16">
           <div class="flex flex-col gap-2 md:gap-2.5">
             <h2 class="label !text-[11px] text-silver md:!text-[12px]">{{ ui.footer.play }}</h2>
@@ -39,7 +75,7 @@ const links = await useMainNav()
               rel="noopener"
             >{{ link.label }}</a>
           </div>
-          <div v-if="site.footer.showLegalLinks" class="flex flex-col gap-2 md:gap-2.5">
+          <div v-if="showLegalLinks" class="flex flex-col gap-2 md:gap-2.5">
             <h2 class="label !text-[11px] text-silver md:!text-[12px]">{{ ui.footer.legal }}</h2>
             <div class="flex gap-6 md:flex-col md:gap-2.5">
               <NuxtLink to="/impressum">{{ ui.footer.imprint }}</NuxtLink>

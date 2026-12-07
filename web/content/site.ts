@@ -55,6 +55,17 @@ export interface SocialLink {
   url: string
 }
 
+/** A supporting organisation's logo in the footer (see `footer.supporters`). */
+export interface Supporter {
+  name: string
+  /** Opens in a new tab; without it the logo is not a link */
+  url?: string
+  /** White logo in public/, trimmed to its visible edges */
+  logo: string
+  width: number
+  height: number
+}
+
 /**
  * Cropped to 3:2 from the original, in public/images/stadium/. AVIF only up to 1200 px:
  * the 1280 px AVIF from `sips` doesn't decode in Chrome (check every AVIF when replacing).
@@ -207,9 +218,28 @@ export const site = {
     partnerSubject: 'Partnerschaft',
     // TODO(board): Instagram / Facebook URLs. "Folge uns" column hidden while empty.
     socialLinks: [] as SocialLink[],
-    // Hidden until the Impressum/Datenschutz texts are final. Set to true to show the "Rechtliches" column.
-    // Note: CLAUDE.md requires both pages to be reachable from every page once the site is live.
-    showLegalLinks: false,
+    // "Rechtliches" column (Impressum, Datenschutz). CLAUDE.md requires both pages to be reachable
+    // from every page, so keep this true. (The local dev server always shows it.)
+    showLegalLinks: true,
+    // "Mitglied von": logos of umbrella organisations in the footer, between the shield and the link columns.
+    // White versions (the footer is purple), trimmed without empty borders. Wide logos are shown a bit
+    // lower than square ones so all look about equally big. `url` is optional (no link without it).
+    supporters: [
+      {
+        name: 'Swiss Olympic',
+        url: 'https://www.swissolympic.ch',
+        logo: '/logo/partners/swiss-olympic.svg',
+        width: 1758,
+        height: 761,
+      },
+      {
+        name: 'J+S – Jugend+Sport',
+        url: 'https://www.jugendundsport.ch',
+        logo: '/logo/partners/jugend-und-sport.png',
+        width: 300,
+        height: 306,
+      },
+    ] as Supporter[],
   },
 }
 
@@ -315,6 +345,8 @@ export const ui = {
     legal: 'Rechtliches',
     imprint: 'Impressum',
     privacy: 'Datenschutz',
+    supporters: 'Mitglied von',
+    newTab: '(öffnet in neuem Tab)',
   },
   teams: {
     switcher: 'Teams',
