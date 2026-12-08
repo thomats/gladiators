@@ -88,7 +88,7 @@ export const site = {
   contactEmail: 'hello@baselgladiators.ch',
   homeVenue: 'Stadion Rankhof, Basel',
   /** Club postal address, one entry per line (Impressum, Datenschutz). */
-  postalAddress: ['AFC Gladiators beider Basel', 'c/o Thomas Lipp', 'Schlettstadterstrasse 9', '4055 Basel'],
+  postalAddress: ['Gladiators beider Basel', '4000 Basel'],
 
   meta: {
     title: 'AFC Gladiators beider Basel – American Football in der NLA',
